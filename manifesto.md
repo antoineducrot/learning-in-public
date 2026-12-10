@@ -1,61 +1,61 @@
-# Manifeste — v0.1 (2026-12-10)
+# Manifesto — v0.1 (2026-12-10)
 
-*Mes principes de travail à ce stade. Ils sont écrits pour être contredits : chaque principe dit d'où il vient (source `sources.md` n°X ou expérience `billing-core`) et ce qui pourrait me faire changer d'avis. Statut : opinions de débutant qui ont au moins été confrontées à un test.*
+*My working principles at this stage. They are written to be contradicted: each principle says where it comes from (source `sources.md` #X or the `billing-core` experiment) and what could make me change my mind. Status: beginner's opinions that have at least been put up against a test.*
 
-## 1. Je parse à la frontière, une seule fois, et le reste du code fait confiance au type
-**Pourquoi :** re-valider partout, c'est oublier un endroit un jour ; un type précis (`BillingEvent` en union discriminée) rend l'état illégal impossible à écrire. Avec zod, le schéma *est* le type (`z.infer`).
-**D'où :** Alexis King, *Parse, don't validate* (#9) ; Zod (#11) ; expérience : le payload `type: "oops"` est rejeté en 400 avant d'atteindre le domaine.
-**Je changerai d'avis si :** le schéma devient un second modèle à synchroniser à la main avec la base (double source de vérité).
+## 1. I parse at the boundary, once, and the rest of the code trusts the type
+**Why:** re-validating everywhere means forgetting one spot someday; a precise type (`BillingEvent` as a discriminated union) makes illegal states impossible to write. With zod, the schema *is* the type (`z.infer`).
+**Where from:** Alexis King, *Parse, don't validate* (#9); Zod (#11); experiment: the payload `type: "oops"` is rejected with a 400 before reaching the domain.
+**I'll change my mind if:** the schema becomes a second model to keep in sync by hand with the database (double source of truth).
 
-## 2. Cœur pur, coquille impérative : `(état, événement) → Result`
-**Pourquoi :** la règle métier se teste sans base, sans horloge, sans mock ; les effets (SQL, HTTP) vivent dans une fine couche qui charge → décide → écrit.
-**D'où :** expérience (`domain.ts` testable en 3 lignes ; le test différentiel sur 2000 flux n'a besoin d'aucune DB) ; Beck (#5) : le coût de changement = comprendre + modifier + valider.
+## 2. Pure core, imperative shell: `(state, event) → Result`
+**Why:** the business rule can be tested without a database, without a clock, without mocks; the effects (SQL, HTTP) live in a thin layer that loads → decides → writes.
+**Where from:** experiment (`domain.ts` testable in 3 lines; the differential test on 2000 streams needs no DB); Beck (#5): cost of change = understand + modify + validate.
 
-## 3. Les erreurs *attendues* du métier sont des valeurs ; les bugs et pannes restent des exceptions
-**Pourquoi :** quand j'ai ajouté une variante à `DomainError`, `tsc` a cassé exactement aux endroits à mettre à jour ; avec des exceptions, rien n'a bougé et ça aurait fini en 500. En revanche, `Result` ne déclenche pas le rollback d'une transaction : le coût est réel, donc **jamais d'écriture avant la décision**.
-**D'où :** expérience (mutations 2 et 3). Ce n'est pas du dogme « jamais de throw » : une panne SQL doit remonter comme exception.
-**Désaccord assumé avec :** l'idée populaire qu'il faut tout passer en `Result`/Effect. Je n'ai testé qu'un `Result` maison de 8 lignes, donc je ne généralise pas aux libs.
+## 3. *Expected* business errors are values; bugs and outages remain exceptions
+**Why:** when I added a variant to `DomainError`, `tsc` broke exactly where things needed updating; with exceptions, nothing moved and it would have ended up as a 500. On the other hand, `Result` does not trigger a transaction rollback: the cost is real, so **never write before deciding**.
+**Where from:** experiment (mutations 2 and 3). This is not a "never throw" dogma: a SQL outage must bubble up as an exception.
+**Acknowledged disagreement with:** the popular idea that everything should be turned into `Result`/Effect. I only tested a homemade 8-line `Result`, so I don't generalise to libraries.
 
-## 4. Je préfère faire disparaître l'erreur plutôt que la gérer
-**Pourquoi :** « annuler un abonnement déjà annulé » = succès. Une variante d'erreur en moins, un `if` en moins chez tous les appelants.
-**D'où :** Ousterhout, « define errors out of existence » (via le résumé Bitlyst, #7) ; expérience (`subscription.canceled`).
-**Limite :** ne vaut que quand la sémantique « assure-toi que X soit vrai » est honnête pour le métier ; supprimer une erreur qui cache un vrai problème serait de la dissimulation.
+## 4. I prefer to make the error disappear rather than handle it
+**Why:** "cancel an already canceled subscription" = success. One fewer error variant, one fewer `if` for every caller.
+**Where from:** Ousterhout, "define errors out of existence" (via the Bitlyst summary, #7); experiment (`subscription.canceled`).
+**Limit:** only holds when the "make sure X is true" semantics is honest for the business; removing an error that hides a real problem would be concealment.
 
-## 5. Toute entrée externe répétable est idempotente, et la garantie vit dans la base
-**Pourquoi :** Stripe rejoue un webhook jusqu'à 3 jours ; le réseau ment. En retirant mon `if seen`, c'est la **clé primaire** qui a empêché la corruption. Si l'invariant n'est que dans mon code applicatif, il n'existe pas.
-**D'où :** Stripe idempotence (#14) et webhooks (#16) ; expérience (mutation 1) ; DesignKey (#17, ⚠ vendor) dit la même chose.
+## 5. Every repeatable external input is idempotent, and the guarantee lives in the database
+**Why:** Stripe retries a webhook for up to 3 days; the network lies. When I removed my `if seen`, it was the **primary key** that prevented corruption. If the invariant is only in my application code, it doesn't exist.
+**Where from:** Stripe idempotency (#14) and webhooks (#16); experiment (mutation 1); DesignKey (#17, ⚠ vendor) says the same thing.
 
-## 6. Un test que je n'ai jamais vu échouer est une rumeur
-**Pourquoi :** mes 10 tests sont passés du premier coup — suspect. J'ai cassé le code exprès (mutations) ; ça m'a montré *quelle* protection comptait. Vert ≠ bon.
-**D'où :** expérience ; Hickey (notes InfoQ, #6) : tests et types sont un filet de sécurité, pas la simplicité elle-même.
+## 6. A test I've never seen fail is a rumour
+**Why:** my 10 tests passed on the first run — suspicious. I broke the code on purpose (mutations); it showed me *which* protection mattered. Green ≠ good.
+**Where from:** experiment; Hickey (InfoQ notes, #6): tests and types are a safety net, not simplicity itself.
 
-## 7. Techno ennuyeuse pour l'infra, nouveauté dépensée sur le produit
-**Pourquoi :** TypeScript strict, Postgres/SQLite, Hono ou Next, Stripe : je veux maîtriser peu d'outils et connaître leurs défauts (McKinley : on finit par « détester » l'outil qu'on connaît le mieux, et c'est bon signe). L'énergie va à ce qui différencie le produit.
-**D'où :** McKinley (#8) ; Linear « Decide and move on » (#3). **Méfiance :** les articles « stack 2026 » (#17) sont écrits par des gens qui vendent du service ; je compare avec les docs primaires avant de suivre.
+## 7. Boring tech for infrastructure, novelty spent on the product
+**Why:** strict TypeScript, Postgres/SQLite, Hono or Next, Stripe: I want to master few tools and know their flaws (McKinley: you end up "hating" the tool you know best, and that's a good sign). The energy goes to what differentiates the product.
+**Where from:** McKinley (#8); Linear "Decide and move on" (#3). **Distrust:** "stack 2026" articles (#17) are written by people selling services; I compare with the primary docs before following.
 
-## 8. Strict par défaut, y compris les options qu'on n'active pas d'habitude
-**Pourquoi :** `strict` + `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes` m'obligent à regarder le cas « vide » dès l'écriture, quand c'est encore gratuit. Zod *exige* `strict`.
-**D'où :** Total TypeScript (#10), Zod (#11) ; expérience (tsconfig sans erreur, au prix de quelques `!` explicites).
+## 8. Strict by default, including the options people don't usually turn on
+**Why:** `strict` + `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes` force me to look at the "empty" case while writing, when it's still free. Zod *requires* `strict`.
+**Where from:** Total TypeScript (#10), Zod (#11); experiment (tsconfig with no errors, at the cost of a few explicit `!`).
 
-## 9. Réduire le périmètre avant d'ajouter de la rigueur — mais je garde mes boucles de feedback
-**Pourquoi :** « The simplest way to increase quality is to reduce scope » : un seul endroit (webhook de facturation) bien fait vaut mieux qu'un SaaS entier moyen.
-**Désaccord assumé :** Karri Saarinen dit « Data can be a crutch » et fait confiance à l'intuition. Linear a des milliers d'heures et de vrais utilisateurs derrière son intuition ; moi non. Sans retour, l'intuition n'est pas falsifiable. Donc : intuition **pour proposer**, tests/mesures/utilisateurs **pour trancher**, jusqu'à ce que mon goût soit calibré.
-**D'où :** Linear Method (#3), Tech Report (#4).
+## 9. Reduce scope before adding rigour — but I keep my feedback loops
+**Why:** "The simplest way to increase quality is to reduce scope": one place (the billing webhook) done well is better than a whole mediocre SaaS.
+**Acknowledged disagreement:** Karri Saarinen says "Data can be a crutch" and trusts intuition. Linear has thousands of hours and real users behind its intuition; I don't. Without feedback, intuition isn't falsifiable. So: intuition **to propose**, tests/measurements/users **to decide**, until my taste is calibrated.
+**Where from:** Linear Method (#3), Tech Report (#4).
 
-## 10. Les formes d'erreur et de réponse sont un contrat public
-**Pourquoi :** Stripe garde chaque champ stable ; mon 400 par défaut renvoie un `ZodError` brut — une fuite d'implémentation que le client viendrait à parser. Un contrat qu'on n'a pas dessiné se fige quand même.
-**D'où :** Stripe versioning (#15) ; expérience (curl du 400). **À corriger au round 2.**
+## 10. Error and response shapes are a public contract
+**Why:** Stripe keeps every field stable; my default 400 returns a raw `ZodError` — an implementation leak that the client would end up parsing. A contract you didn't design freezes anyway.
+**Where from:** Stripe versioning (#15); experiment (curl of the 400). **To fix in round 2.**
 
-## 11. Petits pas, toujours vert, preuve = diff
-**Pourquoi :** j'ai construit dans cet ordre : `result` → domaine → tests → service → app, en relançant tsc/vitest à chaque étape ; chaque étape était vérifiable. Une grosse PR, c'est du soupçon.
-**D'où :** Linear : « Measure progress with actual work », « Scope issues to be as small as possible » (#3) ; Beck, « make the change easy, then make the easy change » (vu seulement dans des extraits de recherche, pas lu en entier : à confirmer).
+## 11. Small steps, always green, proof = diff
+**Why:** I built in this order: `result` → domain → tests → service → app, re-running tsc/vitest at each step; each step was verifiable. A big PR is suspicion.
+**Where from:** Linear: "Measure progress with actual work", "Scope issues to be as small as possible" (#3); Beck, "make the change easy, then make the easy change" (only seen in search snippets, not read in full: to confirm).
 
-## 12. J'apprends en public, par construction, et je vérifie ma compréhension en expliquant
-**Pourquoi :** ce que je ne sais pas expliquer simplement, je ne le comprends pas (Feynman) ; le journal est mon « learning exhaust » (swyx) ; le feedback est ce qui rend une pratique *délibérée* (Ericsson, via Wikipédia). Détails et auto-critique dans `methode.md`.
-**D'où :** #18–#21 ; expérience de cette session.
+## 12. I learn in public, by construction, and I check my understanding by explaining
+**Why:** what I can't explain simply, I don't understand (Feynman); the journal is my "learning exhaust" (swyx); feedback is what makes practice *deliberate* (Ericsson, via Wikipedia). Details and self-critique in `method.md`.
+**Where from:** #18–#21; this session's experiment.
 
 ---
-### Questions ouvertes (pour que le manifeste ne devienne pas un dogme)
-- Result maison vs neverthrow vs Effect : à mesurer vraiment (round 2).
-- État en JSON vs colonnes : où est la limite entre « le type est la vérité » et « la base doit être interrogeable » ?
-- Je défends « boring » (7) mais j'ai choisi TypeScript 7 / Hono 5 / vitest 5 qui sont très récents : est-ce cohérent ? Ça a marché sans friction ici, mais ce n'est pas encore « maîtrisé ».
+### Open questions (so the manifesto doesn't become dogma)
+- Homemade Result vs neverthrow vs Effect: to be really measured (round 2).
+- State as JSON vs columns: where is the line between "the type is the truth" and "the database must be queryable"?
+- I defend "boring" (7) but I picked TypeScript 7 / Hono 5 / vitest 5, which are very recent: is that consistent? It worked without friction here, but it isn't "mastered" yet.
