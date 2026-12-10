@@ -28,3 +28,7 @@
 - **"Foundations first" taken literally** — would also be wrong: boundaries can't be known without a domain and a running thin system, so a walking skeleton comes before deep architecture work (topic-map.md section 6).
 - **"TypeScript helps AI agents because of its types"** — not supported by the one measurement I read; the benefit comes from named, fast checks (D6).
 - **"Topic closed" as a final verdict** — replaced by five states with reopen triggers (D5).
+
+## Update — 2026-12-10 (round 8)
+- **Explored (thin):** T2 project setup and tooling (decided D7; see sota/project-setup.md). Reopen trigger: need type-aware lint, or CI wiring at rank 9.
+- **Partially explored:** T16a agent harness (AGENTS.md exists; ADR log, glossary, fresh-clone test pending).

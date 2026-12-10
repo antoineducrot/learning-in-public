@@ -129,3 +129,7 @@ Why these sources and not others: the question was "what exactly does the real e
 - Cockburn's walking-skeleton page and Freeman & Pryce's book: not read in full.
 - A "Gartner 2026" statistic quoted in an agency blog about microservices: not verified, not used.
 - The first repository-listing fetch of the Epic Stack decisions folder returned only a header, so I did not use it.
+
+## Round 8 (2026-12-10)
+- #50 Biome, "Getting started" (biomejs.dev/guides/getting-started): read. Used for install (pinned with -E) and `biome init`. Did not mention that init's config needs a .gitignore in the same folder; I found that by running it.
+- #51 Node.js docs, "Running TypeScript natively" (nodejs.org/api/typescript.html): read. Used for the recommended tsconfig flags (erasableSyntaxOnly, verbatimModuleSyntax, rewriteRelativeImportExtensions) and the fact that type stripping is stable in v24.12+ and does no type checking.

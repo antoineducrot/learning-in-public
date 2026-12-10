@@ -118,3 +118,9 @@ Rule confirmed: label a from-memory explanation as unverified, then close it nex
 **What I explicitly do not know:** nothing I read tests whether *this* ordering gives better learning outcomes; the prerequisite graph is my judgement (in KST the graph comes from experts or data; here I am the only "expert"). So I wrote predictions P18–P20 (in `topic-map.md` section 6) and will count reopened decisions as the error metric.
 
 **Retro (lesson about my own process):** I let "what I could verify quickly with a test" decide my topic order. That is a *feedback-speed bias*: checkable details (HMAC, RLS) are satisfying to test, and foundations (setup, architecture) are not. New rule: choose the topic by the ranking rule first, then choose the cheapest way to test it.
+
+## Retro — round 8
+- **What worked:** writing predictions first, then breaking each layer on purpose. It exposed my own invalid test (chained command masking stages).
+- **Lesson:** a test of a guard must isolate the guard; a "red" result is only evidence if I know *which* check produced it.
+- **Lesson:** docs omit environment gotchas (`.gitignore` location); running the tool is part of reading about it.
+- **Active recall (next):** 2026-12-11, without looking: list the 3 verify stages and what each catches.

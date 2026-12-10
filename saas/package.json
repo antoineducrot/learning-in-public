@@ -1,0 +1,20 @@
+{
+	"name": "saas",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=24.12"
+	},
+	"scripts": {
+		"format": "biome format --write .",
+		"lint": "biome check .",
+		"typecheck": "tsc --noEmit",
+		"test": "node --test \"test/**/*.test.ts\"",
+		"verify": "pnpm lint && pnpm typecheck && pnpm test"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.10",
+		"@types/node": "26.6.11",
+		"typescript": "7.0.2"
+	}
+}

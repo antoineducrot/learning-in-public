@@ -8,7 +8,7 @@
 
 | # | Topic (map id) | Stage | Needs | Why now (one line) | Done when |
 |---|---|---|---|---|---|
-| 1 | Project setup, tooling, one `verify` command (T2) | S1 | T1 basics | Cheapest to do, highest leverage: every later round and every agent run uses the same fast loop. | Fresh clone → one command runs format, lint, typecheck, tests; written in `AGENTS.md`. |
+| 1 | **DONE (thin, round 8)** Project setup, tooling, one `verify` command (T2) | S1 | T1 basics | Cheapest to do, highest leverage: every later round and every agent run uses the same fast loop. | Fresh clone → one command runs format, lint, typecheck, tests; written in `AGENTS.md`. |
 | 2 | Agent harness v0: `AGENTS.md` as a map, ADR log, glossary (T16a) | S1 | 1 | Agents re-derive past decisions unless they are written down; names the checks agents otherwise skip. | A new session can build and verify the repo from `AGENTS.md` alone. |
 | 3 | Product slice and domain language, thin (T3) | S1 | none | Module boundaries come from the domain; I cannot cut modules for a product I haven't defined. | One-page spec + glossary + the first user journey. |
 | 4 | TypeScript design fluency, applied (T1) | S1–S2 | 1 | Parse-don't-validate, discriminated unions, branded IDs, `Result`: only the parts I actually use in 5–8. | Domain types for the slice compile under `strict`, no `any`. |
