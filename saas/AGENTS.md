@@ -1,20 +1,30 @@
 # AGENTS.md — the SaaS project (map, not manual)
 
 ## Verify (the one command)
+
 `pnpm install && pnpm verify` — runs, in order: `lint` (Biome: format + lint + import order), `typecheck` (tsc --noEmit, strict), `test` (node:test, TypeScript run directly by Node via type stripping). Takes about 2 s. Nothing is done until it exits 0.
 
 ## Commands
+
 - `pnpm format` — fix formatting. `pnpm lint` — check only. `pnpm typecheck`. `pnpm test`.
 
 ## Rules the tools enforce (do not fight them)
-- Only *erasable* TypeScript syntax: no `enum`, no namespaces, no constructor parameter properties (use unions / plain objects). Reason: Node runs the files without a build step.
+
+- Only _erasable_ TypeScript syntax: no `enum`, no namespaces, no constructor parameter properties (use unions / plain objects). Reason: Node runs the files without a build step.
 - Relative imports include the `.ts` extension.
 - `noUncheckedIndexedAccess`: `array[i]` is `T | undefined`; handle it.
 - No `any` (lint). No unused variables (lint).
 - Tabs, double quotes (Biome defaults).
 
 ## Layout
+
 `src/` code, `test/` tests named `*.test.ts`. Architecture and boundaries come later (roadmap rank 5); do not invent folders before that decision exists.
 
+## Docs
+
+- Decisions: `docs/adr/` (one file per decision, read before changing a choice).
+- Domain words: `docs/glossary.md` (add a term before using it in code).
+
 ## Not decided yet
+
 Database, ORM, API style, tenancy model — see `../decisions.md` and `../roadmap.md`.
