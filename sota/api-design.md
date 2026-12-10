@@ -6,3 +6,4 @@
 - Hono `app.request` gives socket-free endpoint tests; `onError` turns unexpected exceptions into an opaque 500.
 - Identity header is a placeholder until auth (rank 10).
 - Decision: saas/docs/adr/0008-api-style.md, decisions D12.
+- Logging: one JSON access line per request (requestId, method, route pattern, status, ms, orgId); never log bodies or user content; unexpected errors logged at error level, generic 500 to the client. Global middleware cannot read route params: the handler sets the tenant in context (D14).\n

@@ -1,7 +1,9 @@
 import type { PGlite } from "@electric-sql/pglite";
 import { Hono } from "hono";
+import { routePath } from "hono/route";
 import { type CreateIdeaError, createIdeaUseCase } from "../app/create-idea.ts";
 import { describeError } from "../domain/idea.ts";
+import type { Logger } from "../infra/log.ts";
 
 // One error shape for the whole API: { error: { code, message, field? } }.
 type ApiError = { error: { code: string; message: string; field?: string } };
@@ -43,10 +45,30 @@ function toApiError(e: CreateIdeaError): {
 	}
 }
 
-export function buildApp(db: PGlite) {
-	const app = new Hono();
+export function buildApp(db: PGlite, log: Logger = () => {}) {
+	const app = new Hono<{ Variables: { requestId: string; orgId?: string } }>();
+	// One access line per request. Never log bodies or titles: they are user content.
+	app.use(async (c, next) => {
+		const requestId = c.req.header("x-request-id") ?? crypto.randomUUID();
+		const start = performance.now();
+		c.set("requestId", requestId);
+		await next();
+		c.header("x-request-id", requestId);
+		log({
+			level: "info",
+			msg: "request",
+			requestId,
+			method: c.req.method,
+			route: routePath(c, -1),
+			status: c.res.status,
+			ms: Math.round(performance.now() - start),
+			orgId: c.get("orgId"),
+		});
+	});
 	// Placeholder identity until rank 10 (auth): the caller states its member id in a header.
 	app.post("/orgs/:orgId/boards/:boardId/ideas", async (c) => {
+		// Route params are not visible to the global middleware, so the handler publishes the tenant for the log.
+		c.set("orgId", c.req.param("orgId"));
 		let body: unknown;
 		try {
 			body = await c.req.json();
@@ -73,13 +95,19 @@ export function buildApp(db: PGlite) {
 		const e = toApiError(r.error);
 		return c.json(e.body, e.status);
 	});
-	app.onError((_e, c) =>
-		c.json(
+	app.onError((e, c) => {
+		log({
+			level: "error",
+			msg: "unhandled",
+			requestId: c.get("requestId"),
+			error: e instanceof Error ? e.message : String(e),
+		});
+		return c.json(
 			{
 				error: { code: "internal", message: "unexpected error" },
 			} satisfies ApiError,
 			500,
-		),
-	);
+		);
+	});
 	return app;
 }

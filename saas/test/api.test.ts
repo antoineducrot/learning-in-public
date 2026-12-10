@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { buildApp } from "../src/api/app.ts";
+import { makeLogger } from "../src/infra/log.ts";
 import { migrate } from "../src/infra/migrate.ts";
 
 const db = new PGlite();
@@ -62,3 +63,43 @@ test("every failure uses the same error shape", async () => {
 
 // PGlite keeps the event loop alive: without close() the process idles ~10 s after the last test.
 after(() => db.close());
+
+test("each request writes one JSON access line without user content", async () => {
+	const lines: string[] = [];
+	const logged = buildApp(
+		db,
+		makeLogger((l) => lines.push(l)),
+	);
+	const res = await logged.request("/orgs/o1/boards/b1/ideas", {
+		method: "POST",
+		headers: { "x-member-id": "m1", "x-request-id": "req-1" },
+		body: JSON.stringify({ title: "Secret idea title" }),
+	});
+	assert.equal(res.headers.get("x-request-id"), "req-1");
+	assert.equal(lines.length, 1);
+	const l = JSON.parse(lines[0] as string);
+	assert.equal(l.requestId, "req-1");
+	assert.equal(l.status, res.status);
+	assert.equal(l.route, "/orgs/:orgId/boards/:boardId/ideas");
+	assert.equal(l.orgId, "o1");
+	assert.ok(!lines[0]?.includes("Secret idea title"));
+});
+test("an unexpected exception is logged but not leaked", async () => {
+	const lines: string[] = [];
+	const broken = buildApp(
+		{ transaction: () => Promise.reject(new Error("db exploded")) } as never,
+		makeLogger((l) => lines.push(l)),
+	);
+	const res = await broken.request("/orgs/o1/boards/b1/ideas", {
+		method: "POST",
+		headers: { "x-member-id": "m1" },
+		body: JSON.stringify({ title: "x" }),
+	});
+	assert.equal(res.status, 500);
+	assert.ok(!(await res.text()).includes("exploded"));
+	assert.ok(
+		lines.some(
+			(l) => l.includes('"level":"error"') && l.includes("db exploded"),
+		),
+	);
+});

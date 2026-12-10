@@ -15,3 +15,4 @@
 - [D11 — Data access: raw SQL now](./d11-2026-12-10-data-access-no-orm-yet.md)
 - [D12 — HTTP framework and validation](./d12-2026-12-10-http-framework-and-validation.md)
 - [D13 — CI provider](./d13-2026-12-10-ci-provider.md)
+\n- [D14 — Structured logging](./d14-2026-12-10-logging.md)\n

@@ -18,3 +18,4 @@
 - [Retro — round 9](./12-retro-round-9.md)
 - [Retro — round 10](./13-retro-round-10.md)
 - [Retro — round 18](./14-retro-round-18.md)
+- [Retro — round 19](./15-retro-round-19.md)\n
