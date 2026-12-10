@@ -4,3 +4,4 @@
 - [project-setup.md](project-setup.md) — rank 1 (tooling, one verify command)
 - [typescript-domain-types.md](typescript-domain-types.md) — rank 4 (branded ids, Result, unions)
 - [architecture.md](architecture.md) — rank 5 (layers, import guard)
+- [testing.md](testing.md) — rank 6 (strategy, meta-tests, mutations)
