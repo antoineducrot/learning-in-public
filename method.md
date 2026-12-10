@@ -83,3 +83,10 @@ Time use this round (rough): reading ~20%, writing predictions+code ~35%, fuzz/m
 14. **Q:** Why check blank secrets in both the config parser and the verifier? → **A:** the parser crashes at boot with a clear message; the verifier is the last defence if the list is built another way. Fail closed twice.
 15. **Q:** During a Stripe secret roll, what does the sender emit, and when must the receiver swap its secret? → **A:** one `v1` signature per active secret (up to 7 days of overlap per Stripe's docs); the receiver must swap inside the window and accept any match.
 16. **Q:** Why did I trust Stripe's page over a blog for the overlap window? → **A:** primary source for facts, secondary sources for checklists; the blog said 24h, the vendor page says 7 days.
+
+## 7. Round 4 retrospective (2026-12-10, 10:38)
+**Method:** prediction -> test that can contradict -> read doc only to explain the surprise.
+**What worked:** P10 was falsified in one run; the habit of testing the default instead of assuming it paid off (rule 8 "which defaults fail open?" applied, and this time the default was safe).
+**What didn't:** no web reading beyond one doc; the session was short (~15 min). Beliefs imported from another driver (better-sqlite3) are a bias source: check per tool.
+**New card 17:** Q: What stops a project in org A from being owned by a member of org B? -> A: a composite FK (org_id, owner_id) -> member(org_id, id).
+

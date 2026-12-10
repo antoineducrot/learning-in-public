@@ -93,3 +93,7 @@ Why these sources and not others: the question was "what exactly does the real e
 - Round 2: nothing guessed. One cost I noticed: Stripe's docs page came back in French from curl, so I could only read the steps I needed.
 - Ousterhout's book, Hickey's video, Beck's book: **not read** (only third-party summaries for the first two).
 - Round 3: nothing guessed; the SDK and docs were opened directly. Not read: Standard Webhooks spec, Svix and GitHub rotation docs (only seen as links inside the blog).
+
+30. ★ Node.js docs — *SQLite* (`node:sqlite`), option `enableForeignKeyConstraints` — https://nodejs.org/api/sqlite.html
+   **Why:** it settled P10 (default `true`); I read it after my test contradicted my belief. **Why not a blog:** the driver's own doc is the fact.
+
