@@ -2,3 +2,4 @@
 - [multi-tenancy.md](multi-tenancy.md)
 - [webhooks.md](webhooks.md)
 - [project-setup.md](project-setup.md) — rank 1 (tooling, one verify command)
+- [typescript-domain-types.md](typescript-domain-types.md) — rank 4 (branded ids, Result, unions)

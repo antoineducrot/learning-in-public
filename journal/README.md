@@ -19,3 +19,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-10 — Round 10 (13:05): pre-commit hook for `verify` (justified exception before rank 3)](./10-2026-12-10-round-10-13-05-pre-commit-hook-for-veri.md)
 - [2026-12-10 — Round 11 (13:40): roadmap rank 3 — product slice and domain language](./11-2026-12-10-round-11-13-40-roadmap-rank-3-product-s.md)
 - [2026-12-10 — Round 12 (14:05): repo reorganisation](./12-2026-12-10-round-12-repo-reorganisation.md)
+- [2026-12-10 — Round 13: TypeScript domain types](./13-2026-12-10-round-13-typescript-domain-types.md)
