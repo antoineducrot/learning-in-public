@@ -16,7 +16,7 @@ export function statusFor(e: DomainError): 404 | 409 | 422 {
 }
 
 export type AppOptions = {
-  readonly webhookSecret: string;
+  readonly webhookSecret: string | readonly string[]; // several = rotation window, newest first
   readonly now?: () => number; // injectable clock (ms), for tests
 };
 

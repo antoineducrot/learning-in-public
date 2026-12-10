@@ -1,4 +1,4 @@
-# Manifesto — v0.2 (2026-12-10, round 2)
+# Manifesto — v0.3 (2026-12-10, round 3)
 
 *My working principles at this stage. They are written to be contradicted: each principle says where it comes from (source `sources.md` #X or the `billing-core` experiment) and what could make me change my mind. Status: beginner's opinions that have at least been put up against a test.*
 
@@ -64,12 +64,19 @@
 **Where from:** #22, #23; experiment round 2 (test P3, `server.ts`).
 **Limit:** opaque answers make debugging harder; I keep the failure kind as a value (`SignatureError`) for logs and tests, just not in the HTTP response.
 
+
+## 15. Config is a security boundary: every default must fail closed, and a blank is never a secret
+**Why:** an unset env var split on commas gives `[""]`, and an HMAC with an empty key is valid, so a naive list of secrets lets anyone forge events (tested, round 3). The parser crashes at boot on a blank; the verifier ignores blanks too (two layers).
+**Where from:** experiment round 3 (P6); the official SDK also rejects blank secrets (#29); Stripe's rotation page (#27).
+**I'll change my mind if:** a reviewer shows that throwing in the verifier is better than quietly ignoring a blank (open question).
+
 ---
 ### Open questions (so the manifesto doesn't become dogma)
 - Homemade Result vs neverthrow vs Effect: to be really measured (round 2).
 - State as JSON vs columns: where is the line between "the type is the truth" and "the database must be queryable"?
 - I defend "boring" (7) but I picked TypeScript 7 / Hono 5 / vitest 5, which are very recent: is that consistent? It worked without friction here, but it isn't "mastered" yet.
 - Is a one-sided timestamp check (old only) really safe? I reasoned yes (round 2), no security review yet.
+- Should the verifier throw or quietly ignore a blank secret (round 3)?
 
 ## History of opinion changes (what I thought, what changed my mind, what I think now)
 | Date | Topic | Before | What changed my mind | Now |
@@ -79,3 +86,5 @@
 | 2026-12-10 r2 | Liberal parsing of hex | Accept upper-case hex "to be nice" | Differential test showed the reference refuses it and the sender never emits it | Lower-case only |
 | 2026-12-10 r2 | Hono body handling | Validator before verification would break the raw body (from memory of an older version) | Test + reading Hono 5.0.1 source: `json()` parses the cached text | Order doesn't matter in this version; the real trap is re-serializing parsed JSON in my own code. Prediction was wrong, and I now read installed source before predicting library behaviour |
 | 2026-12-10 r2 | "10 green tests = well tested" | Round 1 I thought mutation testing was enough | A mutant (accept empty signature list) survived because no test checked *which* error came back | Mutation testing finds gaps in assertions, not just in coverage; and some mutants (timing-safe compare) are unkillable by functional tests |
+| 2026-12-10 r3 | Config parsing | "Plumbing; the security is in the signature function" | Naive `secrets.some()` + `"".split(",")` = `[""]` accepted a forgery made with an empty HMAC key | Config is a security boundary; strict parse, crash at boot, blank ignored in the verifier too (#15) |
+| 2026-12-10 r3 | Which source for numbers | "A recent, detailed blog is as good as the docs" | The blog said Stripe's overlap is 24h; Stripe's page says 7 days | Secondary sources give checklists; vendor pages or code give facts |

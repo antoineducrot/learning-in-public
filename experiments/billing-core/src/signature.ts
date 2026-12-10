@@ -44,7 +44,7 @@ export function sign(rawBody: string, secret: string, timestamp: number): string
 export function verifySignature(
   rawBody: string,
   header: string | null | undefined,
-  secret: string,
+  secret: string | readonly string[],
   nowMs: number,
   toleranceSeconds = DEFAULT_TOLERANCE_SECONDS,
 ): Result<{ timestamp: number }, SignatureError> {
@@ -52,11 +52,17 @@ export function verifySignature(
   const parsed = parseHeader(header);
   if (!parsed) return err({ kind: "malformed_header" });
 
-  const expected = createHmac("sha256", secret)
-    .update(`${parsed.timestamp}.`)
-    .update(rawBody)
-    .digest();
-  const match = parsed.signatures.some((s) => s.length === expected.length && timingSafeEqual(s, expected));
+  // Rotation: several secrets can be active at once (newest first). Blank secrets NEVER match: HMAC accepts
+  // an empty key, so a "" in the list (e.g. an unset env var) would let anyone forge a signature (round 3, P6).
+  // Every secret is checked (no short-circuit) so the work done doesn't depend on which secret matched.
+  const secrets = (typeof secret === "string" ? [secret] : secret).filter((s) => s.trim() !== "");
+  let match = false;
+  for (const s of secrets) {
+    const expected = createHmac("sha256", s).update(`${parsed.timestamp}.`).update(rawBody).digest();
+    for (const sig of parsed.signatures) {
+      if (sig.length === expected.length && timingSafeEqual(sig, expected)) match = true;
+    }
+  }
   if (!match) return err({ kind: "signature_mismatch" });
 
   // Order: signature first, then age. A wrong signature must never reveal anything about our clock.
@@ -66,4 +72,14 @@ export function verifySignature(
   const ageSeconds = Math.floor(nowMs / 1000) - parsed.timestamp;
   if (ageSeconds > toleranceSeconds) return err({ kind: "timestamp_outside_tolerance", ageSeconds });
   return ok({ timestamp: parsed.timestamp });
+}
+
+// Config parsing: "whsec_new,whsec_old" (newest first). Throws at startup on a blank entry, so a typo or an
+// unset variable crashes the boot instead of silently weakening verification.
+export function parseSecretList(raw: string | undefined): readonly string[] {
+  const list = (raw ?? "").split(",").map((s) => s.trim());
+  if (list.some((s) => s === "")) {
+    throw new Error("WEBHOOK_SECRET must be a comma-separated list of non-empty secrets (newest first)");
+  }
+  return list;
 }

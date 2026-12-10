@@ -14,3 +14,9 @@ Round 2 additions:
 - `src/app.ts` verification middleware first; opaque `invalid_signature` 400; own `invalid_payload` contract.
 - `src/server.ts` requires `WEBHOOK_SECRET`: `WEBHOOK_SECRET=whsec_dev pnpm dev`.
 - `test/signature.test.ts` differential fuzz against the official `stripe` SDK (a devDependency used only as a test oracle), ordering tests, error-kind table.
+
+Round 3 additions:
+- `verifySignature` accepts a list of secrets (rotation window, newest first), ignores blank secrets, checks all without short-circuit.
+- `parseSecretList` for `WEBHOOK_SECRET=whsec_new,whsec_old`; crashes at boot on a blank entry.
+- 5 new tests (29 total); notes/2026-12-10-round3-predictions.md has the predictions.
+- Install note: if `pnpm install` fails on `better-sqlite3` (no `make`), use `pnpm install --ignore-scripts`.

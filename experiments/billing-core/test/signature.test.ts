@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
 import { createHmac } from "node:crypto";
-import { sign, verifySignature } from "../src/signature.js";
+import { parseSecretList, sign, verifySignature } from "../src/signature.js";
 import { createApp } from "../src/app.js";
 import { createDb } from "../src/db.js";
 import { BillingEvent } from "../src/domain.js";
@@ -136,5 +136,48 @@ describe("error kinds (added after mutation M6 survived: no test looked at WHICH
     [sign(body, SECRET, t), "ok"],
   ])("%s -> %s", (header, expected) => {
     expect(kind(header)).toBe(expected);
+  });
+});
+
+describe("secret rotation (round 3)", () => {
+  const OLD = "whsec_old_secret";
+  const NEW = "whsec_new_secret";
+  const body = '{"a":1}';
+  const t = NOW / 1000;
+  const mac = (secret: string) => sign(body, secret, t).split("v1=")[1]!;
+  const both = `t=${t},v1=${mac(NEW)},v1=${mac(OLD)}`; // what a sender emits during the overlap window
+
+  it("accepts a request signed with either active secret, rejects a retired one", () => {
+    expect(verifySignature(body, both, [NEW, OLD], NOW).ok).toBe(true);
+    expect(verifySignature(body, sign(body, OLD, t), [NEW, OLD], NOW).ok).toBe(true); // receiver not yet switched
+    expect(verifySignature(body, sign(body, NEW, t), [NEW, OLD], NOW).ok).toBe(true);
+    expect(verifySignature(body, sign(body, OLD, t), [NEW], NOW).ok).toBe(false); // old secret retired
+  });
+
+  it("a dual-signed request passes with only one of the two secrets (receiver swapped before or after)", () => {
+    expect(verifySignature(body, both, NEW, NOW).ok).toBe(true);
+    expect(verifySignature(body, both, OLD, NOW).ok).toBe(true);
+  });
+
+  it("fails closed: empty list or blank secrets never verify, even a forgery made with the empty key", () => {
+    const forged = `t=${t},v1=${createHmac("sha256", "").update(`${t}.${body}`).digest("hex")}`;
+    for (const list of [[], [""], [NEW, ""], ["  "]]) {
+      expect(verifySignature(body, forged, list, NOW).ok).toBe(false);
+    }
+    expect(verifySignature(body, forged, "", NOW).ok).toBe(false);
+  });
+
+  it("parseSecretList refuses blanks, including what an unset env var produces", () => {
+    expect(parseSecretList("a,b")).toEqual(["a", "b"]);
+    expect(() => parseSecretList(undefined)).toThrow();
+    expect(() => parseSecretList("")).toThrow();
+    expect(() => parseSecretList("a,")).toThrow();
+  });
+
+  it("works end to end through the HTTP middleware with a rotated list", async () => {
+    const app = createApp(createDb(), { webhookSecret: [NEW, OLD], now: () => NOW });
+    const ev = JSON.stringify({ id: "evt_rot_1", type: "subscription.created", customerId: "c1", plan: "pro" });
+    const res = await postRaw(app, ev, sign(ev, OLD, t));
+    expect(res.status).not.toBe(400);
   });
 });
