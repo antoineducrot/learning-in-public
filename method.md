@@ -90,3 +90,9 @@ Time use this round (rough): reading ~20%, writing predictions+code ~35%, fuzz/m
 **What didn't:** no web reading beyond one doc; the session was short (~15 min). Beliefs imported from another driver (better-sqlite3) are a bias source: check per tool.
 **New card 17:** Q: What stops a project in org A from being owned by a member of org B? -> A: a composite FK (org_id, owner_id) -> member(org_id, id).
 
+
+## 8. Round 5 retrospective (2026-12-10, 11:03)
+**Method:** same prediction-first loop, 5 predictions in one file, one run. 4/5 confirmed; the contradicted one (P15) is the most useful. Rule: when I explain a surprise from memory, label it unverified and schedule the test.
+**New card 18:** Q: Why does plain `SET app.org_id` leak tenants in a pool, and what is the fix? -> A: the setting persists on the connection; use `SET LOCAL` inside a transaction.
+**New card 19:** Q: Which three things must hold for RLS to protect reads? -> A: non-superuser non-owner (or FORCE with non-superuser owner) role, policy with fail-closed `current_setting(..., true)`, tenant set with SET LOCAL.
+
