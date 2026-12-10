@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { after, test } from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { buildApp } from "../src/api/app.ts";
 import { migrate } from "../src/infra/migrate.ts";
@@ -59,3 +59,6 @@ test("every failure uses the same error shape", async () => {
 		assert.deepEqual(Object.keys(body), ["error"]);
 	}
 });
+
+// PGlite keeps the event loop alive: without close() the process idles ~10 s after the last test.
+after(() => db.close());

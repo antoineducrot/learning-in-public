@@ -24,3 +24,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-10 — Round 15: testing strategy](./15-2026-12-10-round-15-testing-strategy.md)
 - [2026-12-10 — Round 16: data and tenancy](./16-2026-12-10-round-16-data-and-tenancy.md)
 - [2026-12-10 — Round 17: API design](./17-2026-12-10-round-17-api-design.md)
+- [2026-12-10 — Round 18: test-time budget and thin CI](./18-2026-12-10-round-18-test-time-budget-and-ci.md)

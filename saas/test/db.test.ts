@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { after, test } from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { asTenant, migrate } from "../src/infra/migrate.ts";
 
@@ -7,6 +7,8 @@ import { asTenant, migrate } from "../src/infra/migrate.ts";
 const dir = new URL("../migrations", import.meta.url).pathname;
 const shared = new PGlite();
 const ready = migrate(shared, dir);
+// PGlite keeps the event loop alive: without close() the process idles ~10 s after the last test.
+after(() => shared.close());
 async function fresh() {
 	await ready;
 	const db = shared;
@@ -24,6 +26,7 @@ test("migrations are applied once", async () => {
 	const db = new PGlite();
 	assert.deepEqual(await migrate(db, dir), ["0001_init.sql"]);
 	assert.deepEqual(await migrate(db, dir), []);
+	await db.close();
 });
 test("composite FK refuses an idea on another org's board", async () => {
 	const db = await fresh();

@@ -57,3 +57,5 @@
 *Update 2026-12-10 (round 16): rank 7 done (thin); next is rank 8. Reopened: rank 6 test-time budget.*
 
 *Update 2026-12-10 (round 17): rank 8 done (thin); next is rank 9 (after fixing the test-time budget).*
+
+*Update 2026-12-10 (round 18): test-time budget fixed (~5 s). Rank 9 split: 9a CI (written, unverified on GitHub), 9b thin UI, 9c structured logs, 9d deploy. Next: confirm 9a, then 9c.*
