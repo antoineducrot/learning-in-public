@@ -17,3 +17,4 @@
 - [D13 — CI provider](./d13-2026-12-10-ci-provider.md)
 
 - [D14 — Structured logging](./d14-2026-12-10-logging.md)
+- [D15 — Node HTTP adapter](./d15-2026-12-10-node-http-adapter.md)

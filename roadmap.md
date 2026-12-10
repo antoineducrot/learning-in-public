@@ -61,3 +61,5 @@
 *Update 2026-12-10 (round 18): test-time budget fixed (~5 s). Rank 9 split: 9a CI (written, unverified on GitHub), 9b thin UI, 9c structured logs, 9d deploy. Next: confirm 9a, then 9c.*
 
 *Update 2026-12-10 (round 19): 9c structured logs done (thin). Remaining in rank 9: 9a CI (blocked by token scope), 9b thin UI, 9d deploy (needs a server entry point).*
+
+*Update 2026-12-10 (round 20): server entry point done (thin). Remaining rank 9: 9a CI (blocked), 9b thin UI, 9d hosting (compare free hosts first; may reopen D11 engine).*

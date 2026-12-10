@@ -103,3 +103,10 @@ test("an unexpected exception is logged but not leaked", async () => {
 		),
 	);
 });
+test("unknown routes use the same error shape", async () => {
+	const res = await app.request("/nope");
+	assert.equal(res.status, 404);
+	assert.deepEqual(await res.json(), {
+		error: { code: "not-found", message: "route not found" },
+	});
+});

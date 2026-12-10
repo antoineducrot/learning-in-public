@@ -95,6 +95,14 @@ export function buildApp(db: PGlite, log: Logger = () => {}) {
 		const e = toApiError(r.error);
 		return c.json(e.body, e.status);
 	});
+	app.notFound((c) =>
+		c.json(
+			{
+				error: { code: "not-found", message: "route not found" },
+			} satisfies ApiError,
+			404,
+		),
+	);
 	app.onError((e, c) => {
 		log({
 			level: "error",
