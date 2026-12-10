@@ -33,3 +33,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-10 — Round 24: DATABASE_URL and the pooler](./24-2026-12-10-round-24-database-url-and-pooler.md)
 - [2026-12-10 — Round 25 (20:00): starting a real, private consumer social app](./25-2026-12-10-round-25-starting-a-private-consumer-app.md)
 - [2026-12-10 — Round 29 (21:55): the owner answered a model question for my private consumer social app](./29-2026-12-10-round-29-owner-answered-a-model-question.md)
+- [2026-12-11 — Round 34 (00:40): first private deploy of my private consumer social app](./34-2026-12-11-round-34-first-private-deploy.md)

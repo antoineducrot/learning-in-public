@@ -1,0 +1,8 @@
+## 2026-12-11 — Round 34 (00:40): first private deploy of my private consumer social app
+
+**Why:** until the app runs on a real host with a real managed database, every claim about privacy and connection pooling is a reading of documentation, not a result.
+**Prediction before deploying:** the host's zero-config detection builds the app; with the strictest access setting, anonymous requests get a login redirect on every address; the database role created by the managed service cannot seed rows under forced row-level security without an explicit policy.
+**Result:** two of three held. The first build failed on something I could not see locally: the host compiles with the project's own (very new) TypeScript, which could not find the Node type definitions until I set `typeRoots` explicitly. The access setting was applied *before* the first deployment existed, so there was never a public moment; I then checked four addresses anonymously, and all redirected to the login. The migration run on the real database confirmed the policy prediction (each person inserts their own row).
+**Check on the deployed app:** a private item posted by one test person was invisible to another, a public one was visible, and the other person got "not found" for the private one and "forbidden" for the public one. Writes to a protected deployment need a temporary share link; I revoked it afterwards and confirmed the revoked link falls back to the login.
+**Method lesson:** make the protection setting the first thing that exists, and keep the checks as plain status codes anyone can repeat.
+**Topic change:** deployment is closed; real authentication is the next open topic.
