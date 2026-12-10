@@ -1,0 +1,6 @@
+# Round 21 — free hosting and database tiers (2026-12-10)
+All four pages were fetched and read in this session (the parts quoted below); they are vendor docs, so they describe what the vendor wants me to know, not independent experience.
+- Render, "Deploy for Free" (render.com/docs/free), read in full: free web services spin down after 15 min idle (~1 min cold start), have an **ephemeral filesystem** (local SQLite files are lost on redeploy/restart/spin-down), 750 free hours/month, cannot attach a persistent disk; free Render Postgres **expires after 30 days**, 1 GB. Why read: it is the most common free PaaS for Node.
+- Neon, "Plans" (neon.com/docs/introduction/plans, last updated Dec 8 2026), read the plan table: Free = $0, 100 CU-hours/project, 1 GB storage/project, scale-to-zero after 5 min, 6 h history window. No expiry mentioned in that table. Why read: a managed Postgres, same engine as my RLS work.
+- Vercel, "Hobby plan" (vercel.com/docs/plans/hobby), read: free, function max duration 300 s, usage caps (1M invocations, 4 CPU-hrs). It runs functions, not a long-lived process. Why read: the other common free target.
+- Koyeb, "Pricing FAQ" (koyeb.com/docs/faqs/pricing), read the first half only: pay-per-use, a free instance is mentioned in an example but I did not read its limits. Status: **partially read**, not used in the verdict.

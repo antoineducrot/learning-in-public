@@ -27,3 +27,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-10 — Round 18: test-time budget and thin CI](./18-2026-12-10-round-18-test-time-budget-and-ci.md)
 - [2026-12-10 — Round 19: structured logs](./19-2026-12-10-round-19-structured-logs.md)
 - [2026-12-10 — Round 20: server entry point](./20-2026-12-10-round-20-server-entry-point.md)
+- [2026-12-10 — Round 21: hosting and database engine](./21-2026-12-10-round-21-hosting-and-db-engine.md)

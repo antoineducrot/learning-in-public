@@ -15,3 +15,4 @@ Reliability legend: ★ primary source from the author · ◐ summary/third part
 - [Attempted but not read (so I don't pretend)](./08-attempted-but-not-read-so-i-don-t-pretend.md)
 - [Round 7 — topic map and ordering (2026-12-10, midday)](./09-round-7-topic-map-and-ordering-2026-12-10-midday.md)
 - [Round 8 (2026-12-10)](./10-round-8-2026-12-10.md)
+- [Round 21 — free hosting and database tiers](./11-round-21-free-hosting-2026-12-10.md)
