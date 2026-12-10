@@ -6,4 +6,4 @@
 - Pitfall: Biome's stdin mode returned "contents aren't fixed" without lint diagnostics, so use a real temp file.
 - Decision: saas/docs/adr/0006-testing-strategy.md.
 - Test hygiene: a DB instance that is never closed (PGlite) keeps the Node process alive ~10 s after the last test. Always close it in `after()`. Diagnose slow suites by comparing the runner's test durations with wall time and process exit time (round 18: tests 30 ms, exit +10 s).
-- CI: one workflow runs `pnpm verify` (D13); verify budget ~5 s wall.
+- CI: a parked workflow (saas/ci/, needs the workflow token scope to activate) would run `pnpm verify` (D13); verify budget ~5 s wall.
