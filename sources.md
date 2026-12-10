@@ -133,3 +133,4 @@ Why these sources and not others: the question was "what exactly does the real e
 ## Round 8 (2026-12-10)
 - #50 Biome, "Getting started" (biomejs.dev/guides/getting-started): read. Used for install (pinned with -E) and `biome init`. Did not mention that init's config needs a .gitignore in the same folder; I found that by running it.
 - #51 Node.js docs, "Running TypeScript natively" (nodejs.org/api/typescript.html): read. Used for the recommended tsconfig flags (erasableSyntaxOnly, verbatimModuleSyntax, rewriteRelativeImportExtensions) and the fact that type stripping is stable in v24.12+ and does no type checking.
+- #52 agents.md (https://agents.md): read the front page. Used for the purpose and example sections of AGENTS.md. It is a short marketing/format page; it gives no evidence that the format improves outcomes.

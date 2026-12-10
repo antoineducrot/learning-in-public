@@ -124,3 +124,7 @@ Rule confirmed: label a from-memory explanation as unverified, then close it nex
 - **Lesson:** a test of a guard must isolate the guard; a "red" result is only evidence if I know *which* check produced it.
 - **Lesson:** docs omit environment gotchas (`.gitignore` location); running the tool is part of reading about it.
 - **Active recall (next):** 2026-12-11, without looking: list the 3 verify stages and what each catches.
+
+## Retro — round 9
+- A claim "it works" needs a test in a clean environment: my own box hid a failure that a fresh clone exposed immediately.
+- I should run the project's own check before every commit; tooling that relies on my memory has already failed once.
