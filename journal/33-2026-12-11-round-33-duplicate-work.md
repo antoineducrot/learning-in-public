@@ -1,0 +1,8 @@
+## 2026-12-11 — Round 33 (00:10): I built something that already existed
+
+**Why:** the next unblocked item looked like the follow graph.
+**What went wrong:** I designed and wrote a migration for it, and the first full test run failed with "relation already exists". Another worker had already shipped a richer design (an approval status, database triggers, row-level rules) in a commit I had not pulled, and the owner had answered the visibility question, which also invalidated my earlier recorded default. I never ran `git pull` in that session before choosing work, nor looked at the migrations folder.
+**Fix:** I threw my uncommitted follow work away (nothing was pushed), pulled, and used the time on the one thing my earlier work owed: the decision I wrote last session said "if private events arrive, a 403 could leak existence". They arrived. Prediction: the existence check runs under the database's row-level rules, so an invisible event already gives 404. Test: a private account's event, deleted by a stranger. Result: 404, held; the earlier design survives, and the decision file is updated with that.
+**Also:** two decision files had the same number from parallel work; I renumbered mine with a git move.
+**Rule I am adopting:** step 1 of a session is not only pulling, it is reading the last commits and the migrations list before picking work, and re-checking just before starting the first file. A 10-second check would have saved 25 minutes.
+**Topic changes:** closed: 403 vs 404 under private events. Appeared: duplicate-work hazard between parallel writers (mitigation: check git log right before starting). Follow graph: exists in the database, but no API or UI yet; that is the next real gap.
