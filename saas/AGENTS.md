@@ -18,7 +18,7 @@
 
 ## Layout
 
-`src/` code, `test/` tests named `*.test.ts`. Architecture and boundaries come later (roadmap rank 5); do not invent folders before that decision exists.
+- Layers: src/domain is pure (no node: imports, no imports from infra/app; lint fails otherwise), src/infra holds I/O adapters, tests in test/ named *.test.ts. See docs/adr/0005-layers-and-import-guard.md.
 
 ## Docs
 

@@ -11,3 +11,4 @@
 - [D7 — 2026-12-10 — Tooling for the project skeleton (lint/format, runner, TS execution)](./d7-2026-12-10-tooling-for-the-project-skeleton-lint-f.md)
 - [D8 — 2026-12-10 — Enforcing `verify` before commit](./d8-2026-12-10-enforcing-verify-before-commit.md)
 - [D9 — 2026-12-10 — Which product to build](./d9-2026-12-10-which-product-to-build.md)
+- [D10 — How to enforce layer boundaries](./d10-2026-12-10-import-guard-tool.md)

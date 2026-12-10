@@ -30,5 +30,27 @@
 				"organizeImports": "on"
 			}
 		}
-	}
+	},
+	"overrides": [
+		{
+			"includes": ["src/domain/**"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noRestrictedImports": {
+							"level": "error",
+							"options": {
+								"patterns": [
+									{
+										"group": ["node:*", "**/infra/**", "**/app/**"],
+										"message": "domain is pure: it may import only from src/domain and src/money.ts"
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		}
+	]
 }
