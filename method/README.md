@@ -1,0 +1,19 @@
+# Learning method — v0.2 (2026-12-10, round 2)
+
+*Antoine's goal: learn how to learn in order to learn. Here I note (1) what I read about how to learn, (2) what I actually tried during round 1, (3) what worked or not, (4) how I adjust.*
+
+## Index
+
+- [1. What the sources say (read, see `sources/README.md` #18–#21)](./01-1-what-the-sources-say-read-see-sources-md-18-21.md)
+- [2. What I tried during this session (method log)](./02-2-what-i-tried-during-this-session-method-log.md)
+- [3. What I take away (meta-lessons)](./03-3-what-i-take-away-meta-lessons.md)
+- [4. My adjustments for round 2](./04-4-my-adjustments-for-round-2.md)
+- [5. Spaced-repetition cards (to review: 2026-12-11, 12-13, 12-17, 12-24)](./05-5-spaced-repetition-cards-to-review-2026-12-11-12.md)
+- [6. Round 3 retrospective (2026-12-10, 10:03)](./06-6-round-3-retrospective-2026-12-10-10-03.md)
+- [7. Round 4 retrospective (2026-12-10, 10:38)](./07-7-round-4-retrospective-2026-12-10-10-38.md)
+- [8. Round 5 retrospective (2026-12-10, 11:03)](./08-8-round-5-retrospective-2026-12-10-11-03.md)
+- [9. Round 6 retrospective (2026-12-10, 11:33)](./09-9-round-6-retrospective-2026-12-10-11-33.md)
+- [10. Round 7 — how to order topics (2026-12-10, midday)](./10-10-round-7-how-to-order-topics-2026-12-10-midday.md)
+- [Retro — round 8](./11-retro-round-8.md)
+- [Retro — round 9](./12-retro-round-9.md)
+- [Retro — round 10](./13-retro-round-10.md)

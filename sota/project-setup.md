@@ -2,7 +2,7 @@
 
 **Principle:** one command (`pnpm verify`) runs every check in a fixed order and is the definition of "done". It must be fast (mine: ~2 s) so people and agents run it constantly.
 
-**Current stack and why** (decision D7 in ../decisions.md): Biome (format + lint + imports), tsc strict for types, node:test, Node running TypeScript directly (type stripping, stable since Node 24.12; no type checking, no build step) [sources #50, #51].
+**Current stack and why** (decision D7 in ../decisions/README.md): Biome (format + lint + imports), tsc strict for types, node:test, Node running TypeScript directly (type stripping, stable since Node 24.12; no type checking, no build step) [sources #50, #51].
 
 **tsconfig flags that matter:** `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `erasableSyntaxOnly` (no enums/namespaces/parameter properties), `verbatimModuleSyntax`, `rewriteRelativeImportExtensions`.
 

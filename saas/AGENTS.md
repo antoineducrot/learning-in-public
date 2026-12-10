@@ -27,4 +27,4 @@
 
 ## Not decided yet
 
-Database, ORM, API style, tenancy model — see `../decisions.md` and `../roadmap.md`.
+Database, ORM, API style, tenancy model — see `../decisions/README.md` and `../roadmap.md`.

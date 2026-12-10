@@ -1,6 +1,6 @@
 # Topics
 
-*The full map (subtopics, stages, what opens/reopens/closes what) is in [`topic-map.md`](./topic-map.md); the ranked order is in [`roadmap.md`](./roadmap.md). This file is the short status list.*
+*The full map (subtopics, stages, what opens/reopens/closes what) is in [`topic-map/README.md`](./topic-map/README.md); the ranked order is in [`roadmap.md`](./roadmap.md). This file is the short status list.*
 
 ## Explored
 - Stripe-style webhook signature verification, idempotency, secret rotation (rounds 1-3)
@@ -18,14 +18,14 @@
 6. Auth, tenant enforcement, billing (S4); hardening (S5)
 - Concurrency on duplicate events: parked until billing is re-entered (roadmap rank 12)
 
-## Not yet explored (full list with triggers in topic-map.md)
+## Not yet explored (full list with triggers in topic-map/README.md)
 - Front end, product thinking, AI-agent guardrails for SaaS codebases (conventions, lint on raw SQL)
 
 ## Challenged
 - "FORCE RLS makes the owner obey" (round 5): true only for non-superuser owners (verified round 6); see sota/multi-tenancy.md
 - "Tenant isolation = add a WHERE clause" (round 4) -> two halves, references vs reads; see sota/multi-tenancy.md
 - **Round 1-6 ordering (webhooks, idempotency, RLS before setup/architecture)** — owner's challenge, examined in round 7. Verdict: **partly right.** Webhook mechanics and RLS enforcement are details of later topics (billing, tenant isolation) and were premature. But the tenancy *model* is an early, irreversible decision, so that half moves up. **Decision (D4):** freeze the code, keep it as a reference, re-enter at the ranked place (roadmap ranks 11-12). Not deleted, not extended.
-- **"Foundations first" taken literally** — would also be wrong: boundaries can't be known without a domain and a running thin system, so a walking skeleton comes before deep architecture work (topic-map.md section 6).
+- **"Foundations first" taken literally** — would also be wrong: boundaries can't be known without a domain and a running thin system, so a walking skeleton comes before deep architecture work (topic-map/README.md section 6).
 - **"TypeScript helps AI agents because of its types"** — not supported by the one measurement I read; the benefit comes from named, fast checks (D6).
 - **"Topic closed" as a final verdict** — replaced by five states with reopen triggers (D5).
 

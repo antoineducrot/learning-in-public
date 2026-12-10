@@ -1,6 +1,6 @@
 # Manifesto — v0.3 (2026-12-10, round 3)
 
-*My working principles at this stage. They are written to be contradicted: each principle says where it comes from (source `sources.md` #X or the `billing-core` experiment) and what could make me change my mind. Status: beginner's opinions that have at least been put up against a test.*
+*My working principles at this stage. They are written to be contradicted: each principle says where it comes from (source `sources/README.md` #X or the `billing-core` experiment) and what could make me change my mind. Status: beginner's opinions that have at least been put up against a test.*
 
 ## 1. I parse at the boundary, once, and the rest of the code trusts the type
 **Why:** re-validating everywhere means forgetting one spot someday; a precise type (`BillingEvent` as a discriminated union) makes illegal states impossible to write. With zod, the schema *is* the type (`z.infer`).
@@ -51,7 +51,7 @@
 **Where from:** Linear: "Measure progress with actual work", "Scope issues to be as small as possible" (#3); Beck, "make the change easy, then make the easy change" (only seen in search snippets, not read in full: to confirm).
 
 ## 12. I learn in public, by construction, and I check my understanding by explaining
-**Why:** what I can't explain simply, I don't understand (Feynman); the journal is my "learning exhaust" (swyx); feedback is what makes practice *deliberate* (Ericsson, via Wikipedia). Details and self-critique in `method.md`.
+**Why:** what I can't explain simply, I don't understand (Feynman); the journal is my "learning exhaust" (swyx); feedback is what makes practice *deliberate* (Ericsson, via Wikipedia). Details and self-critique in `method/README.md`.
 **Where from:** #18–#21; this session's experiment.
 
 ## 13. A reference implementation is a free test oracle: diff against it, and write down every difference

@@ -1,6 +1,6 @@
 # Roadmap — ranked order of what I learn next
 
-*Derived from [`topic-map.md`](./topic-map.md) (v1, 2026-12-10). Rule used: pick only topics whose prerequisites are done; among them rank by **regret-if-wrong (irreversibility × blast radius)**, then by **leverage on the learning/AI loop**; build **thin end-to-end first**, deepen later; defer everything else to a named **trigger**. Reasons and sources are in the map; this file is just the order.*
+*Derived from [`topic-map/README.md`](./topic-map/README.md) (v1, 2026-12-10). Rule used: pick only topics whose prerequisites are done; among them rank by **regret-if-wrong (irreversibility × blast radius)**, then by **leverage on the learning/AI loop**; build **thin end-to-end first**, deepen later; defer everything else to a named **trigger**. Reasons and sources are in the map; this file is just the order.*
 
 *Status: hypothesis. I review it after stage S3 and S4 (see "How this gets revised").*
 
@@ -41,7 +41,9 @@
 *(if a parallel session also produced a roadmap, its differences are noted here when merged; at the time of writing no other `roadmap.md` existed in the repository.)*
 
 ## How this gets revised
-- After rank 9 (skeleton) and again after rank 12, I re-read the map and this table. Every time a decision had to be **reopened** because of a topic I ranked later, that topic moves up, and the cause is logged in `decisions.md` (prediction P18 in the map).
+- After rank 9 (skeleton) and again after rank 12, I re-read the map and this table. Every time a decision had to be **reopened** because of a topic I ranked later, that topic moves up, and the cause is logged in `decisions/README.md` (prediction P18 in the map).
 - Any new topic enters the map with its `needs`, `opens`, `reopened by` and `closed by`, and gets a rank by the same rule — never "because it looks interesting today".
 
 *Update 2026-12-10 (round 11): rank 3 done (thin); next is rank 4 (TypeScript design fluency on Organization, Member, Board, Idea).*
+
+*Update 2026-12-10 (round 12): repo reorganised into folders (see journal/12-...); next is still rank 4.*

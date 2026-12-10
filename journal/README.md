@@ -1,0 +1,21 @@
+# Learning journal
+
+Format: one entry per session, dated (Paris time). Written in English.
+Antoine's goal: become very good, develop *taste*, and above all **learn how to learn** (see `method/README.md`).
+
+---
+
+## Index
+
+- [2026-12-10 — Round 1 (08:26 → ~08:35 CET)](./01-2026-12-10-round-1-08-26-08-35-cet.md)
+- [2026-12-10 — Round 2 (09:14 → ~09:40 CET): verifying who is calling my webhook](./02-2026-12-10-round-2-09-14-09-40-cet-verifying-who-i.md)
+- [2026-12-10 — Round 3 (10:03 → ~10:35 CET): secret rotation, and a forgery that "should" have been impossible](./03-2026-12-10-round-3-10-03-10-35-cet-secret-rotation.md)
+- [2026-12-10 — Round 4 (10:38): multi-tenancy, first slice (tenant id enforced by the database)](./04-2026-12-10-round-4-10-38-multi-tenancy-first-slice.md)
+- [2026-12-10 — Round 5 (11:03): Postgres row-level security, the "reads" half of multi-tenancy](./05-2026-12-10-round-5-11-03-postgres-row-level-securi.md)
+- [2026-12-10 — Round 6 (11:33): closing round 5's open question (superuser vs FORCE RLS)](./06-2026-12-10-round-6-11-33-closing-round-5-s-open-qu.md)
+- [2026-12-10 — Round 7 (midday): a topic map, because I ordered my learning by what was easy to test](./07-2026-12-10-round-7-midday-a-topic-map-because-i-or.md)
+- [2026-12-10 — Round 8 (12:10): roadmap rank 1 — project setup and one `verify` command](./08-2026-12-10-round-8-12-10-roadmap-rank-1-project-se.md)
+- [2026-12-10 — Round 9 (12:40): roadmap rank 2 — agent harness v0 (ADRs, glossary, fresh-clone test)](./09-2026-12-10-round-9-12-40-roadmap-rank-2-agent-harn.md)
+- [2026-12-10 — Round 10 (13:05): pre-commit hook for `verify` (justified exception before rank 3)](./10-2026-12-10-round-10-13-05-pre-commit-hook-for-veri.md)
+- [2026-12-10 — Round 11 (13:40): roadmap rank 3 — product slice and domain language](./11-2026-12-10-round-11-13-40-roadmap-rank-3-product-s.md)
+- [2026-12-10 — Round 12 (14:05): repo reorganisation](./12-2026-12-10-round-12-repo-reorganisation.md)

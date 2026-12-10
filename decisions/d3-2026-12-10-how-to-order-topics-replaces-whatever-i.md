@@ -1,0 +1,5 @@
+## D3 — 2026-12-10 — How to order topics (replaces "whatever I can test today")
+- **Options:** (a) follow a published roadmap (roadmap.sh); (b) pure just-in-time from the project; (c) depth-first by interest (what rounds 1–6 did); (d) risk/irreversibility only; (e) prerequisites + irreversibility + loop leverage, thin-first (walking skeleton), deep just-in-time.
+- **Criteria:** respects real prerequisites; puts hard-to-reverse decisions before the code that bakes them in; improves the learning/AI loop early; avoids both lopsided depth and abstract big-design-up-front.
+- **Verdict:** (e). **Why:** (a) lists technologies, not decision order (no tenancy/billing/webhook node on the main backend map); (b) meets irreversible choices too late; (c) produced the imbalance the owner pointed out; (d) ignores prerequisites and leverage.
+- **Would change my mind if:** I reopen more than ~1 earlier decision during S1–S3 because of something I ranked later (prediction P18), or the thin-first pass costs more than it teaches.
