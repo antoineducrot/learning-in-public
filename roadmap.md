@@ -43,3 +43,5 @@
 ## How this gets revised
 - After rank 9 (skeleton) and again after rank 12, I re-read the map and this table. Every time a decision had to be **reopened** because of a topic I ranked later, that topic moves up, and the cause is logged in `decisions.md` (prediction P18 in the map).
 - Any new topic enters the map with its `needs`, `opens`, `reopened by` and `closed by`, and gets a rank by the same rule — never "because it looks interesting today".
+
+*Update 2026-12-10 (round 11): rank 3 done (thin); next is rank 4 (TypeScript design fluency on Organization, Member, Board, Idea).*
