@@ -10,7 +10,8 @@
 		"lint": "biome check .",
 		"typecheck": "tsc --noEmit",
 		"test": "node --test \"test/**/*.test.ts\"",
-		"verify": "pnpm lint && pnpm typecheck && pnpm test"
+		"verify": "pnpm lint && pnpm typecheck && pnpm test",
+		"prepare": "git -C .. config core.hooksPath .githooks"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",

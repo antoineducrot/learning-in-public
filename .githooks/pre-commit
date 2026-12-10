@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs the project's single check when saas/ files are staged.
+if git diff --cached --name-only | grep -q '^saas/'; then
+  cd "$(git rev-parse --show-toplevel)/saas" && pnpm -s verify >/dev/null 2>&1 || {
+    echo "pre-commit: saas verify failed. Run 'cd saas && pnpm verify' and fix." >&2
+    exit 1
+  }
+fi
