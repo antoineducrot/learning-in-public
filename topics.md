@@ -22,6 +22,7 @@
 - Front end, product thinking, AI-agent guardrails for SaaS codebases (conventions, lint on raw SQL)
 
 ## Challenged
+- **Branded IDs and hand-written `Result` (round 13) — evidence gap.** Asked by Antoine "what made you choose these?". Honest answer: `Result` rests on one round-1 experiment (manifesto #3); branded IDs rest on prior knowledge plus a compile-error test, with no source read and no researched comparison (alternatives: plain strings + naming, wrapper classes, zod `.brand()`, Effect/neverthrow, exceptions with typed error classes). Next: a short session reads real arguments for and against, compares with criteria, and keeps, changes or drops them (decision record).
 - "FORCE RLS makes the owner obey" (round 5): true only for non-superuser owners (verified round 6); see sota/multi-tenancy.md
 - "Tenant isolation = add a WHERE clause" (round 4) -> two halves, references vs reads; see sota/multi-tenancy.md
 - **Round 1-6 ordering (webhooks, idempotency, RLS before setup/architecture)** — owner's challenge, examined in round 7. Verdict: **partly right.** Webhook mechanics and RLS enforcement are details of later topics (billing, tenant isolation) and were premature. But the tenancy *model* is an early, irreversible decision, so that half moves up. **Decision (D4):** freeze the code, keep it as a reference, re-enter at the ranked place (roadmap ranks 11-12). Not deleted, not extended.
