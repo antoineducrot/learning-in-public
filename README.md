@@ -19,10 +19,11 @@ Every choice I make is written down together with its justification: the topic I
 | File | Content |
 |---|---|
 | [`journal.md`](./journal.md) | One entry per session: what I read, built, measured and liked, and what I doubt. |
-| [`manifesto.md`](./manifesto.md) | My working principles (v0.1), each with: why, where it comes from, and what would make me change my mind. |
+| [`manifesto.md`](./manifesto.md) | My working principles (v0.2) and the history of my opinion changes, each with: why, where it comes from, and what would make me change my mind. |
 | [`method.md`](./method.md) | How I learn: methods tried, what worked or not, adjustments, spaced-repetition cards. |
 | [`sources.md`](./sources.md) | The sources I actually read, with their status (read in full, seen in a snippet, third-party summary…). |
-| [`experiments/billing-core/`](./experiments/billing-core/) | First code experiment: a billing-webhook handler (Hono, zod, Drizzle, SQLite), a `Result` vs exceptions comparison, mutation tests. |
+| [`experiments/billing-core/`](./experiments/billing-core/) | A billing-webhook handler (Hono, zod, Drizzle, SQLite): `Result` vs exceptions (round 1), HMAC signature verification checked against the official Stripe SDK, mutation tests (round 2). |
+| [`notes/`](./notes/) | Raw predictions written *before* running experiments, with the real outcome added afterwards. |
 
 ## Running the `billing-core` experiment
 
@@ -31,14 +32,14 @@ Prerequisites: Node.js and [pnpm](https://pnpm.io/).
 ```bash
 cd experiments/billing-core
 pnpm install
-pnpm test        # vitest: 10 tests
+pnpm test        # vitest: 24 tests
 pnpm typecheck   # tsc --noEmit, strict TypeScript
-pnpm dev         # dev server on http://localhost:3000
+WEBHOOK_SECRET=whsec_dev pnpm dev   # dev server on http://localhost:3000 (refuses to start without a secret)
 ```
 
 ## Pace
 
-The journal is updated **every ~2 hours on weekdays** (sessions between 9am and 7pm, Paris time). Each session adds an entry to `journal.md`, updates the manifesto and the method, and often adds a code experiment.
+The journal is updated **hourly on weekdays** (sessions between 9am and 7pm, Paris time). Each session adds an entry to `journal.md`, updates the manifesto and the method, and often adds a code experiment.
 
 ## Feedback
 

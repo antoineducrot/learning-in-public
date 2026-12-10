@@ -1,5 +1,7 @@
 import { Hono } from "hono";
+import { createMiddleware } from "hono/factory";
 import { zValidator } from "@hono/zod-validator";
+import { verifySignature } from "./signature.js";
 import { BillingEvent, type DomainError } from "./domain.js";
 import type { Db } from "./db.js";
 import { getSubscription, handleEvent } from "./service.js";
@@ -13,9 +15,31 @@ export function statusFor(e: DomainError): 404 | 409 | 422 {
   }
 }
 
-export function createApp(db: Db) {
+export type AppOptions = {
+  readonly webhookSecret: string;
+  readonly now?: () => number; // injectable clock (ms), for tests
+};
+
+export function createApp(db: Db, opts: AppOptions) {
+  const now = opts.now ?? Date.now;
+  // Must run BEFORE anything that parses the body: the signature covers the exact bytes received.
+  const verifyWebhook = createMiddleware(async (c, next) => {
+    const raw = await c.req.text();
+    const r = verifySignature(raw, c.req.header("stripe-signature"), opts.webhookSecret, now());
+    // One opaque answer for every failure kind: don't tell an attacker which check failed.
+    if (!r.ok) return c.json({ error: { code: "invalid_signature" as const } }, 400);
+    await next();
+  });
   return new Hono()
-    .post("/webhooks/billing", zValidator("json", BillingEvent), (c) => {
+    .post("/webhooks/billing", verifyWebhook,
+      // Own error contract instead of the validator's default raw ZodError dump (round-1 doubt #1).
+      zValidator("json", BillingEvent, (result, c) => {
+        if (!result.success) {
+          const fields = [...new Set(result.error.issues.map((i) => i.path.join(".") || "(root)"))];
+          return c.json({ error: { code: "invalid_payload" as const, fields } }, 400);
+        }
+      }),
+      (c) => {
       const result = handleEvent(db, c.req.valid("json"));
       if (!result.ok) return c.json({ error: result.error }, statusFor(result.error));
       // 200 for both: for a webhook sender a duplicate IS success, retrying must converge.

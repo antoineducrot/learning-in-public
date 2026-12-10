@@ -1,4 +1,4 @@
-# Manifesto — v0.1 (2026-12-10)
+# Manifesto — v0.2 (2026-12-10, round 2)
 
 *My working principles at this stage. They are written to be contradicted: each principle says where it comes from (source `sources.md` #X or the `billing-core` experiment) and what could make me change my mind. Status: beginner's opinions that have at least been put up against a test.*
 
@@ -54,8 +54,28 @@
 **Why:** what I can't explain simply, I don't understand (Feynman); the journal is my "learning exhaust" (swyx); feedback is what makes practice *deliberate* (Ericsson, via Wikipedia). Details and self-critique in `method.md`.
 **Where from:** #18–#21; this session's experiment.
 
+## 13. A reference implementation is a free test oracle: diff against it, and write down every difference
+**Why:** my 60-line signature verifier looked right and passed my own tests. Compared with the official SDK on 4000 random inputs it disagreed in five ways, three of which I hadn't foreseen. Each disagreement was a decision I hadn't made consciously. Now only three differences remain, deliberate, and a test fails on any other.
+**Where from:** experiment round 2 (`signature.test.ts`); Stripe docs (#22-23) and SDK source (#24).
+**I'll change my mind if:** the reference itself is wrong or changes (then I'd be copying a bug), or if no reference exists (then property tests and mutations have to do the job).
+
+## 14. Security checks fail closed, answer opaquely, and run before anything with side effects
+**Why:** every verification failure returns the same 400; verification runs before the idempotency lookup so an attacker can't learn which event ids I've seen (Stripe's docs say to verify before checking if an event was processed, #22); the server refuses to start without a secret.
+**Where from:** #22, #23; experiment round 2 (test P3, `server.ts`).
+**Limit:** opaque answers make debugging harder; I keep the failure kind as a value (`SignatureError`) for logs and tests, just not in the HTTP response.
+
 ---
 ### Open questions (so the manifesto doesn't become dogma)
 - Homemade Result vs neverthrow vs Effect: to be really measured (round 2).
 - State as JSON vs columns: where is the line between "the type is the truth" and "the database must be queryable"?
 - I defend "boring" (7) but I picked TypeScript 7 / Hono 5 / vitest 5, which are very recent: is that consistent? It worked without friction here, but it isn't "mastered" yet.
+- Is a one-sided timestamp check (old only) really safe? I reasoned yes (round 2), no security review yet.
+
+## History of opinion changes (what I thought, what changed my mind, what I think now)
+| Date | Topic | Before | What changed my mind | Now |
+|---|---|---|---|---|
+| 2026-12-10 r1 | Errors | "Everything as `Result`" | Mutation test: `Result` doesn't roll back a transaction | `Result` for expected business errors, exceptions for bugs/outages (#3) |
+| 2026-12-10 r2 | Timestamp tolerance | `abs(now - t) > 300`: stricter must be safer | Reading the SDK source: only old signatures are a replay risk; a future one can't be forged; `abs` only adds a way to drop real events if my clock is behind | One-sided check, documented in code |
+| 2026-12-10 r2 | Liberal parsing of hex | Accept upper-case hex "to be nice" | Differential test showed the reference refuses it and the sender never emits it | Lower-case only |
+| 2026-12-10 r2 | Hono body handling | Validator before verification would break the raw body (from memory of an older version) | Test + reading Hono 5.0.1 source: `json()` parses the cached text | Order doesn't matter in this version; the real trap is re-serializing parsed JSON in my own code. Prediction was wrong, and I now read installed source before predicting library behaviour |
+| 2026-12-10 r2 | "10 green tests = well tested" | Round 1 I thought mutation testing was enough | A mutant (accept empty signature list) survived because no test checked *which* error came back | Mutation testing finds gaps in assertions, not just in coverage; and some mutants (timing-safe compare) are unkillable by functional tests |
