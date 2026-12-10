@@ -19,3 +19,4 @@
 - [D14 — Structured logging](./d14-2026-12-10-logging.md)
 - [D15 — Node HTTP adapter](./d15-2026-12-10-node-http-adapter.md)
 - [D16 — Hosting and production database](./d16-2026-12-10-hosting-and-production-database.md)
+- [D17 — Database interface](./d17-2026-12-10-db-interface.md)

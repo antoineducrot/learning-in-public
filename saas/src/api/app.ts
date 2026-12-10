@@ -1,8 +1,8 @@
-import type { PGlite } from "@electric-sql/pglite";
 import { Hono } from "hono";
 import { routePath } from "hono/route";
 import { type CreateIdeaError, createIdeaUseCase } from "../app/create-idea.ts";
 import { describeError } from "../domain/idea.ts";
+import type { Db } from "../infra/db.ts";
 import type { Logger } from "../infra/log.ts";
 
 // One error shape for the whole API: { error: { code, message, field? } }.
@@ -45,7 +45,7 @@ function toApiError(e: CreateIdeaError): {
 	}
 }
 
-export function buildApp(db: PGlite, log: Logger = () => {}) {
+export function buildApp(db: Db, log: Logger = () => {}) {
 	const app = new Hono<{ Variables: { requestId: string; orgId?: string } }>();
 	// One access line per request. Never log bodies or titles: they are user content.
 	app.use(async (c, next) => {

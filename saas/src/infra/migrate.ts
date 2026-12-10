@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { PGlite } from "@electric-sql/pglite";
+import type { Db, Queryable } from "./db.ts";
 
 // Forward-only migrator: applies migrations/NNNN_*.sql in order, once each, each in a transaction.
-export async function migrate(db: PGlite, dir: string): Promise<string[]> {
+export async function migrate(db: Db, dir: string): Promise<string[]> {
 	await db.exec(
 		"create table if not exists schema_migration (name text primary key)",
 	);
@@ -29,9 +29,9 @@ export async function migrate(db: PGlite, dir: string): Promise<string[]> {
 // Run one unit of work as the limited app role, scoped to one organization.
 // SET LOCAL ends with the transaction, so a reused connection cannot leak the tenant.
 export async function asTenant<T>(
-	db: PGlite,
+	db: Db,
 	orgId: string,
-	fn: (tx: { query: PGlite["query"] }) => Promise<T>,
+	fn: (tx: Pick<Queryable, "query">) => Promise<T>,
 ): Promise<T> {
 	return db.transaction(async (tx) => {
 		await tx.exec("set local role app_user");

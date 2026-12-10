@@ -21,3 +21,4 @@
 - [Retro — round 19](./15-retro-round-19.md)
 - [Retro — round 20](./16-retro-round-20.md)
 - [Retro — round 21](./17-retro-round-21.md)
+- [Retro — round 22](./18-retro-round-22.md)

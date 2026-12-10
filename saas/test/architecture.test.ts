@@ -36,3 +36,18 @@ test("domain may import itself", () => {
 	);
 	assert.equal(r.status, 0, r.stdout + r.stderr);
 });
+
+test("only the entry point and infra may name a concrete database driver", async () => {
+	const { readdirSync, readFileSync } = await import("node:fs");
+	const root = new URL("../src/", import.meta.url).pathname;
+	const files = (readdirSync(root, { recursive: true }) as string[]).filter(
+		(f) => f.endsWith(".ts"),
+	);
+	const offenders = files.filter(
+		(f) =>
+			!f.startsWith("infra/") &&
+			f !== "server.ts" &&
+			/@electric-sql\/pglite/.test(readFileSync(root + f, "utf8")),
+	);
+	assert.deepEqual(offenders, []);
+});

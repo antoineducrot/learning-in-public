@@ -7,3 +7,4 @@
 - Cost: each PGlite instance takes ~1.2 s to start; share one per test file and truncate between tests.
 - Related: [multi-tenancy.md](multi-tenancy.md) (rounds 4-6 evidence), saas/docs/adr/0007-data-and-tenancy.md.
 - Hosting (D16, paper decision): free PaaS filesystems are ephemeral and free Postgres tiers can expire or scale to zero. Production DB must be a network Postgres; PGlite is for tests only. Needs a Db interface (next).
+- App code depends on src/infra/db.ts (Db: query, exec, transaction, close), not on a driver; a test fails if anything outside infra/ and server.ts imports PGlite (D17). Only one implementation so far.

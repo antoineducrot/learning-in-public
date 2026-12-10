@@ -1,4 +1,3 @@
-import type { PGlite } from "@electric-sql/pglite";
 import { createIdea, type IdeaError, type Role } from "../domain/idea.ts";
 import {
 	err,
@@ -10,6 +9,7 @@ import {
 	parseOrganizationId,
 	type Result,
 } from "../domain/ids.ts";
+import type { Db } from "../infra/db.ts";
 import { asTenant } from "../infra/migrate.ts";
 
 export type CreateIdeaInput = {
@@ -28,7 +28,7 @@ const bad = (field: string, e: IdError) =>
 	err({ kind: "invalid", field, reason: e.kind } as const);
 
 export async function createIdeaUseCase(
-	db: PGlite,
+	db: Db,
 	input: CreateIdeaInput,
 ): Promise<Result<{ id: string }, CreateIdeaError>> {
 	const org = parseOrganizationId(input.orgId);
