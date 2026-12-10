@@ -15,5 +15,5 @@
 - Front end, product thinking, AI-agent guardrails for SaaS codebases (conventions, lint on raw SQL)
 
 ## Challenged
-- "FORCE RLS makes the owner obey" (round 5): false for superusers; see sota/multi-tenancy.md
+- "FORCE RLS makes the owner obey" (round 5): true only for non-superuser owners (verified round 6); see sota/multi-tenancy.md
 - "Tenant isolation = add a WHERE clause" (round 4) -> two halves, references vs reads; see sota/multi-tenancy.md

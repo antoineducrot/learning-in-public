@@ -6,6 +6,6 @@
 
 ## Reads: Postgres RLS (round 5, PGlite 0.6.3, experiments/rls)
 - Policy: USING + WITH CHECK on org_id = current_setting('app.org_id', true) (the true flag makes an unset value NULL -> zero rows, fail closed).
-- Superusers always bypass RLS (observed; FORCE did not change it). App must connect as a non-superuser, non-owner role. (Explanation unverified; round 6.)
+- Fail-open roles (all tested): superuser, BYPASSRLS role, and the table owner unless FORCE ROW LEVEL SECURITY is set. FORCE binds only the owner. App must connect as a limited role distinct from the migration/owner role (experiments/rls/owner.test.mjs).
 - Set the tenant with SET LOCAL inside a transaction; plain SET leaks to the next request on a reused connection.
 - Decision: decisions.md D2.

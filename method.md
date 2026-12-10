@@ -96,3 +96,6 @@ Time use this round (rough): reading ~20%, writing predictions+code ~35%, fuzz/m
 **New card 18:** Q: Why does plain `SET app.org_id` leak tenants in a pool, and what is the fix? -> A: the setting persists on the connection; use `SET LOCAL` inside a transaction.
 **New card 19:** Q: Which three things must hold for RLS to protect reads? -> A: non-superuser non-owner (or FORCE with non-superuser owner) role, policy with fail-closed `current_setting(..., true)`, tenant set with SET LOCAL.
 
+
+## 9. Round 6 retrospective (2026-12-10, 11:33)
+Rule confirmed: label a from-memory explanation as unverified, then close it next session. It cost 10 minutes and removed a liability from sota/. **Card 20:** Q: Which roles bypass RLS even with FORCE? -> A: superusers and roles with BYPASSRLS; FORCE only binds the table owner.
