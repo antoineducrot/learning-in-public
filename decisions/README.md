@@ -13,3 +13,4 @@
 - [D9 — 2026-12-10 — Which product to build](./d9-2026-12-10-which-product-to-build.md)
 - [D10 — How to enforce layer boundaries](./d10-2026-12-10-import-guard-tool.md)
 - [D11 — Data access: raw SQL now](./d11-2026-12-10-data-access-no-orm-yet.md)
+- [D12 — HTTP framework and validation](./d12-2026-12-10-http-framework-and-validation.md)

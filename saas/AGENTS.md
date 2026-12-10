@@ -27,4 +27,4 @@
 
 ## Not decided yet
 
-Decided: Postgres/PGlite, pool tenancy with RLS (docs/adr/0007), no ORM yet. Not decided: API style (rank 8), auth.
+Decided: Postgres/PGlite, pool tenancy with RLS (docs/adr/0007), no ORM yet. API: Hono, one error shape (docs/adr/0008). Not decided: auth.

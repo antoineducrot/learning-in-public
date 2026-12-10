@@ -19,6 +19,7 @@
 		"typescript": "7.0.2"
 	},
 	"dependencies": {
-		"@electric-sql/pglite": "^0.6.3"
+		"@electric-sql/pglite": "^0.6.3",
+		"hono": "^5.0.1"
 	}
 }
