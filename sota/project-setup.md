@@ -10,4 +10,4 @@
 
 **Gotchas found:** `biome init` needs a `.gitignore` inside the project folder; `node --test` needs a glob, not a directory; test stages separately when proving guards, because a chained command stops at the first failure.
 
-**Still unknown:** module-boundary enforcement tooling; whether type stripping conflicts with the ORM I choose; pre-commit/CI wiring.
+**Resolved since:** boundary enforcement = Biome noRestrictedImports (D10); pre-commit hook (D8); CI parked, never run (D13). **Still unknown:** type stripping vs a future ORM (D11: no ORM yet).

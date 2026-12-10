@@ -23,3 +23,4 @@
 - [Retro — round 21](./17-retro-round-21.md)
 - [Retro — round 22](./18-retro-round-22.md)
 - [Retro — round 23](./19-retro-round-23.md)
+- [Evening synthesis 2026-12-10](./20-evening-synthesis-2026-12-10.md)
