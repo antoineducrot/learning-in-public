@@ -32,3 +32,5 @@
 ## Update — 2026-12-10 (round 8)
 - **Explored (thin):** T2 project setup and tooling (decided D7; see sota/project-setup.md). Reopen trigger: need type-aware lint, or CI wiring at rank 9.
 - **Partially explored:** T16a agent harness (AGENTS.md exists; ADR log, glossary, fresh-clone test pending).
+
+- 2026-12-10 (round 10): pre-commit hook **closed** by D8 (reopen: Windows contributors or staged-only linting).

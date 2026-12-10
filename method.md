@@ -128,3 +128,6 @@ Rule confirmed: label a from-memory explanation as unverified, then close it nex
 ## Retro — round 9
 - A claim "it works" needs a test in a clean environment: my own box hid a failure that a fresh clone exposed immediately.
 - I should run the project's own check before every commit; tooling that relies on my memory has already failed once.
+
+## Retro — round 10
+- Small fixes triggered by a real failure are worth doing before the next ranked topic; I logged the exception and its reason. Weakness: no external source this round, so the choice rests on my own cost reasoning.
