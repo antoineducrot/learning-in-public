@@ -31,3 +31,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-10 — Round 22: Db interface](./22-2026-12-10-round-22-db-interface.md)
 - [2026-12-10 — Round 23: second Db implementation](./23-2026-12-10-round-23-second-db-implementation.md)
 - [2026-12-10 — Round 24: DATABASE_URL and the pooler](./24-2026-12-10-round-24-database-url-and-pooler.md)
+- [2026-12-10 — Round 25 (20:00): starting a real, private consumer social app](./25-2026-12-10-round-25-starting-a-private-consumer-app.md)
