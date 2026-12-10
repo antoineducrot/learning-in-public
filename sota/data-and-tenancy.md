@@ -17,3 +17,4 @@
 - Set the tenant with SET LOCAL inside a transaction; plain SET leaks to the next request on a reused connection.
 - Driver default check: node:sqlite has FKs ON; classic SQLite is OFF per connection.
 - Untested: pool/concurrency, real Postgres, Neon pooler (prepared statements, set local).
+- Pooling: Neon pooler = PgBouncer transaction mode. Use only SET LOCAL / set_config(...,true) inside a transaction for tenant context; never plain SET. Run migrations on a direct URL (MIGRATE_DATABASE_URL). server.ts picks DATABASE_URL, else PGlite. Verified locally via pglite-socket only.
