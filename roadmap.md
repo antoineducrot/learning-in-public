@@ -53,3 +53,5 @@
 *Update 2026-12-10 (round 14): rank 5 done (thin); next is rank 6.*
 
 *Update 2026-12-10 (round 15): rank 6 done (thin); next is rank 7.*
+
+*Update 2026-12-10 (round 16): rank 7 done (thin); next is rank 8. Reopened: rank 6 test-time budget.*

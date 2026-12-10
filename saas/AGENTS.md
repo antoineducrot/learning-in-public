@@ -27,4 +27,4 @@
 
 ## Not decided yet
 
-Database, ORM, API style, tenancy model — see `../decisions/README.md` and `../roadmap.md`.
+Decided: Postgres/PGlite, pool tenancy with RLS (docs/adr/0007), no ORM yet. Not decided: API style (rank 8), auth.

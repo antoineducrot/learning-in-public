@@ -22,3 +22,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-10 — Round 13: TypeScript domain types](./13-2026-12-10-round-13-typescript-domain-types.md)
 - [2026-12-10 — Round 14: layers and import guard](./14-2026-12-10-round-14-layers-and-import-guard.md)
 - [2026-12-10 — Round 15: testing strategy](./15-2026-12-10-round-15-testing-strategy.md)
+- [2026-12-10 — Round 16: data and tenancy](./16-2026-12-10-round-16-data-and-tenancy.md)
