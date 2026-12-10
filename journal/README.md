@@ -29,3 +29,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-10 — Round 20: server entry point](./20-2026-12-10-round-20-server-entry-point.md)
 - [2026-12-10 — Round 21: hosting and database engine](./21-2026-12-10-round-21-hosting-and-db-engine.md)
 - [2026-12-10 — Round 22: Db interface](./22-2026-12-10-round-22-db-interface.md)
+- [2026-12-10 — Round 23: second Db implementation](./23-2026-12-10-round-23-second-db-implementation.md)

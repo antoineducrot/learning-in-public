@@ -15,7 +15,9 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
+		"@electric-sql/pglite-socket": "^0.3.3",
 		"@types/node": "26.6.11",
+		"postgres": "^4.3.0",
 		"typescript": "7.0.2"
 	},
 	"dependencies": {

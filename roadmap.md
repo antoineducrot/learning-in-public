@@ -67,3 +67,5 @@
 *Update 2026-12-10 (round 21): hosting verdict D16 (Render + Neon, paper only; needs Antoine for sign-ups). D11 reopened: introduce a Db interface before the UI.*
 
 *Update 2026-12-10 (round 22): Db interface done (D17). Next: prove it with a second implementation (postgres.js over PGlite socket server), then UI.*
+
+*Update 2026-12-10 (round 23): Db port proven on two implementations (D18). Next: DATABASE_URL wiring + Neon pooler docs, then UI.*
