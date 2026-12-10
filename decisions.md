@@ -12,3 +12,24 @@
 - **Verdict:** (a). **Why:** (b) needs root, (c) needs an account (forbidden) and network state, (d) leaves the reads half untested.
 - **Change my mind if:** I need multi-connection behaviour (pool leaks, locks) -> find a rootless Postgres binary.
 
+
+## D3 — 2026-12-10 — How to order topics (replaces "whatever I can test today")
+- **Options:** (a) follow a published roadmap (roadmap.sh); (b) pure just-in-time from the project; (c) depth-first by interest (what rounds 1–6 did); (d) risk/irreversibility only; (e) prerequisites + irreversibility + loop leverage, thin-first (walking skeleton), deep just-in-time.
+- **Criteria:** respects real prerequisites; puts hard-to-reverse decisions before the code that bakes them in; improves the learning/AI loop early; avoids both lopsided depth and abstract big-design-up-front.
+- **Verdict:** (e). **Why:** (a) lists technologies, not decision order (no tenancy/billing/webhook node on the main backend map); (b) meets irreversible choices too late; (c) produced the imbalance the owner pointed out; (d) ignores prerequisites and leverage.
+- **Would change my mind if:** I reopen more than ~1 earlier decision during S1–S3 because of something I ranked later (prediction P18), or the thin-first pass costs more than it teaches.
+
+## D4 — 2026-12-10 — What to do with the premature work (webhooks, idempotency, RLS)
+- **Options:** (a) delete it; (b) keep and keep extending; (c) freeze as reference and re-enter at its ranked place; (d) rewrite it later from scratch.
+- **Verdict:** (c). **Why:** (a) throws away tested code and real lessons (differential testing, defaults contradicted) — and "I already spent time" is not a reason to *keep extending* either, so (b) is wrong too; (d) is wasteful when the code is correct. Tenancy splits in two: the *model decision* moves early (rank 7); the *enforcement* waits (rank 11).
+- **Would change my mind if:** the frozen code starts misleading me (e.g. it shapes the real domain model by inertia).
+
+## D5 — 2026-12-10 — "Closed" is a state with a reopen trigger, not a verdict
+- **Options:** (a) binary done/not-done; (b) five states (open, decided, shrunk, closed, deferred) each with a trigger; (c) ADRs only for architecture.
+- **Verdict:** (b). **Why:** (a) hides *why* a topic is not being explored and can't express "shrunk by a choice elsewhere"; (c) misses learning topics that are skipped on purpose. Same idea as Nygard's "superseded" status (#36).
+- **Would change my mind if:** the bookkeeping costs more than it saves (more time on the table than on the work).
+
+## D6 — 2026-12-10 — Why TypeScript (reason changed, choice kept)
+- **Options:** keep TS "because it helps AI agents" / keep TS for other reasons / question the choice.
+- **Verdict:** keep TS, **drop the claim that types make agents better**. **Why:** the only measurement I read finds no measurable benefit of types for agent task success (#40, vendor study, caveats noted); the benefit comes from *wiring the checks in* and fast tests. Reasons I keep TS: one language end to end, ecosystem, and it is the language I was asked to master.
+- **Would change my mind if:** a larger independent study shows a type effect (then T1 returns to being an AI lever).

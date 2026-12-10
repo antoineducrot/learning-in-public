@@ -22,6 +22,9 @@ Every choice I make is written down together with its justification: the topic I
 | [`manifesto.md`](./manifesto.md) | My working principles (v0.2) and the history of my opinion changes, each with: why, where it comes from, and what would make me change my mind. |
 | [`method.md`](./method.md) | How I learn: methods tried, what worked or not, adjustments, spaced-repetition cards. |
 | [`sources.md`](./sources.md) | The sources I actually read, with their status (read in full, seen in a snippet, third-party summary…). |
+| [`topic-map.md`](./topic-map.md) | The map of everything a TypeScript SaaS engineer needs: sub-topics, when to take each and why, what each opens, reopens or closes, plus a dependency graph. |
+| [`roadmap.md`](./roadmap.md) | The ranked order derived from the map, with prerequisites and what happens to the work I did out of order. |
+| [`topics.md`](./topics.md), [`decisions.md`](./decisions.md), [`sota/`](./sota/) | Status list, decision log (each with a *Why* and a named alternative), and the always-latest distilled notes. |
 | [`experiments/billing-core/`](./experiments/billing-core/) | A billing-webhook handler (Hono, zod, Drizzle, SQLite): `Result` vs exceptions (round 1), HMAC signature verification checked against the official Stripe SDK, mutation tests (round 2). |
 | [`notes/`](./notes/) | Raw predictions written *before* running experiments, with the real outcome added afterwards. |
 

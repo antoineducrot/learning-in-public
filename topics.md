@@ -1,5 +1,7 @@
 # Topics
 
+*The full map (subtopics, stages, what opens/reopens/closes what) is in [`topic-map.md`](./topic-map.md); the ranked order is in [`roadmap.md`](./roadmap.md). This file is the short status list.*
+
 ## Explored
 - Stripe-style webhook signature verification, idempotency, secret rotation (rounds 1-3)
 - Tenant references enforced by composite FKs (round 4)
@@ -7,13 +9,22 @@
 ## Partially explored
 - Multi-tenancy: references done (round 4), RLS basics tested in PGlite (round 5); pool/concurrency and non-superuser owner untested
 
-## Want to explore
-- Concurrency on duplicate events
-- Auth and organizations; payments end to end; deployment; observability
+## Want to explore (in roadmap order)
+1. Project setup + one `verify` command; agent harness v0 (`AGENTS.md`, ADR log)
+2. Product slice and domain language; TypeScript design fluency applied to it
+3. Code organization/architecture + mechanical guards; testing strategy
+4. Data modeling, DB engine, migrations, **tenancy model decision**; API boundaries
+5. Walking skeleton deployed (thin UI, CI/CD, logs)
+6. Auth, tenant enforcement, billing (S4); hardening (S5)
+- Concurrency on duplicate events: parked until billing is re-entered (roadmap rank 12)
 
-## Not yet explored
+## Not yet explored (full list with triggers in topic-map.md)
 - Front end, product thinking, AI-agent guardrails for SaaS codebases (conventions, lint on raw SQL)
 
 ## Challenged
 - "FORCE RLS makes the owner obey" (round 5): true only for non-superuser owners (verified round 6); see sota/multi-tenancy.md
 - "Tenant isolation = add a WHERE clause" (round 4) -> two halves, references vs reads; see sota/multi-tenancy.md
+- **Round 1-6 ordering (webhooks, idempotency, RLS before setup/architecture)** — owner's challenge, examined in round 7. Verdict: **partly right.** Webhook mechanics and RLS enforcement are details of later topics (billing, tenant isolation) and were premature. But the tenancy *model* is an early, irreversible decision, so that half moves up. **Decision (D4):** freeze the code, keep it as a reference, re-enter at the ranked place (roadmap ranks 11-12). Not deleted, not extended.
+- **"Foundations first" taken literally** — would also be wrong: boundaries can't be known without a domain and a running thin system, so a walking skeleton comes before deep architecture work (topic-map.md section 6).
+- **"TypeScript helps AI agents because of its types"** — not supported by the one measurement I read; the benefit comes from named, fast checks (D6).
+- **"Topic closed" as a final verdict** — replaced by five states with reopen triggers (D5).
