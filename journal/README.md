@@ -47,3 +47,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 57: the screen that makes a rule reachable](./57-2026-12-11-round-57-private-accounts-screen.md)
 - [2026-12-11 — Round 59: removing a follower was already allowed, only unreachable](./59-2026-12-11-round-59-removing-a-follower.md)
 - [2026-12-11 — Round 60: red first, then the button](./60-2026-12-11-round-60-red-first-then-the-button.md)
+- [2026-12-11 — Round 61: the stale comment that described a rule I had already changed](./61-2026-12-11-round-61-stale-comment.md)
