@@ -56,3 +56,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 67: a patch script that is not safe to run twice](./67-2026-12-11-round-67-patch-twice.md)
 - [2026-12-11 — Round 68: a question that needed a test, not a change](./68-2026-12-11-round-68-test-without-change.md)
 - [2026-12-11 — Round 69: the first look at the product in a browser](./69-2026-12-11-round-69-first-browser-look.md)
+- [2026-12-11 — Round 70: telling the user that the action worked](./70-2026-12-11-round-70-notice-after-action.md)
