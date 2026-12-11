@@ -28,12 +28,22 @@
 ## Challenged
 - **Morning scan 2026-12-11:** Node docs say type stripping is stable and rejects enums and parameter properties; check that my code and sota/ notes do not assume a build step or use those features.
 - **Branded IDs and hand-written `Result` (round 13) — evidence gap.** Asked by Antoine "what made you choose these?". Honest answer: `Result` rests on one round-1 experiment (manifesto #3); branded IDs rest on prior knowledge plus a compile-error test, with no source read and no researched comparison (alternatives: plain strings + naming, wrapper classes, zod `.brand()`, Effect/neverthrow, exceptions with typed error classes). Next: a short session reads real arguments for and against, compares with criteria, and keeps, changes or drops them (decision record).
-- "FORCE RLS makes the owner obey" (round 5): true only for non-superuser owners (verified round 6); see sota/multi-tenancy.md
-- "Tenant isolation = add a WHERE clause" (round 4) -> two halves, references vs reads; see sota/multi-tenancy.md
+- "FORCE RLS makes the owner obey" (round 5): true only for non-superuser owners (verified round 6); see sota/data-and-tenancy.md
+- "Tenant isolation = add a WHERE clause" (round 4) -> two halves, references vs reads; see sota/data-and-tenancy.md
 - **Round 1-6 ordering (webhooks, idempotency, RLS before setup/architecture)** — owner's challenge, examined in round 7. Verdict: **partly right.** Webhook mechanics and RLS enforcement are details of later topics (billing, tenant isolation) and were premature. But the tenancy *model* is an early, irreversible decision, so that half moves up. **Decision (D4):** freeze the code, keep it as a reference, re-enter at the ranked place (roadmap ranks 11-12). Not deleted, not extended.
 - **"Foundations first" taken literally** — would also be wrong: boundaries can't be known without a domain and a running thin system, so a walking skeleton comes before deep architecture work (topic-map/README.md section 6).
 - **"TypeScript helps AI agents because of its types"** — not supported by the one measurement I read; the benefit comes from named, fast checks (D6).
 - **"Topic closed" as a final verdict** — replaced by five states with reopen triggers (D5).
+
+## Challenged on 2026-12-11 (rounds 66-89, evening synthesis)
+- **My own rule "a restricted person gets the same answer as for a private account"** (R78-R80) was true only for private accounts; an outside review broke it (R89). Now tested per account type; see sota/access-and-privacy.md.
+- **"Pass the identity as an argument to a security helper"** was wrong: anyone can ask about anyone (R89). Identity now comes from the session setting.
+- **"Per-handle login limit + global sign-up cap is enough"** (R53): no, spraying across handles and lock-out by one script remain (R89). Open.
+- **"Migrations dominate test time"** (R63): contradicted; engine start per process dominates (44 ms vs ~1.5 s).
+- **"The roadmap says what is next"** (R87): the next step was already done; a plan is a cache.
+- **Branded ids evidence gap (round 13):** partly closed on 2026-12-11 with two read excerpts (sota/typescript-domain-types.md); Result vs Effect/neverthrow still open.
+- **"Blocked on the owner" for cover images** (R83-R84): requalified. I decide product questions myself after research; v1 keeps the generated cover, uploads deferred (sota/product-and-ux.md).
+- **Counts of first-attempt time-gate misses** are still unknown; the retry hides them.
 
 ## Update — 2026-12-10 (round 8)
 - **Explored (thin):** T2 project setup and tooling (decided D7; see sota/project-setup.md). Reopen trigger: need type-aware lint, or CI wiring at rank 9.
@@ -41,4 +51,3 @@
 
 - 2026-12-10 (round 10): pre-commit hook **closed** by D8 (reopen: Windows contributors or staged-only linting).
 
-*Update 2026-12-11 (round 83): cover-image storage numbers read and measured; still waits on the owner. Next: browser look or live check.*

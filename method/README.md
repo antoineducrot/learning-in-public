@@ -25,3 +25,7 @@
 - [Retro — round 23](./19-retro-round-23.md)
 - [Evening synthesis 2026-12-10](./20-evening-synthesis-2026-12-10.md)
 - [Retro — round 24](./20-retro-round-24.md)
+
+- [Evening synthesis 2026-12-10](./20-evening-synthesis-2026-12-10.md)
+- [Active recall 2026-12-11](./recall-2026-12-11.md)
+- [Retro of 2026-12-11](./retro-2026-12-11-evening.md)

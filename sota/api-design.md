@@ -1,10 +1,12 @@
-# API design and boundaries (current best understanding)
-- Three layers: HTTP mapping -> use case -> pure domain. Only the use case knows about transactions and the tenant; only the API knows about status codes.
-- One error shape for every failure; the test asserts the exact keys and a code per case, so a new error path cannot silently invent a format.
-- Distinguish 400 (malformed or missing type) from 422 (well-formed but breaks a business rule). My first test mixed them up: a missing title is a type problem (400), a blank title is a rule problem (422).
-- Parse in order: JSON -> types -> branded ids -> domain rules. After the use case, nothing re-validates.
-- Hono `app.request` gives socket-free endpoint tests; `onError` turns unexpected exceptions into an opaque 500.
-- Identity header is a placeholder until auth (rank 10).
-- Decision: saas/docs/adr/0008-api-style.md, decisions D12.
-- Logging: one JSON access line per request (requestId, method, route pattern, status, ms, orgId); never log bodies or user content; unexpected errors logged at error level, generic 500 to the client. Global middleware cannot read route params: the handler sets the tenant in context (D14).
-- Contract holes live in framework defaults: unknown routes returned plain-text 404 until app.notFound was set. Test unknown route, wrong method, bad JSON. Entry point: src/server.ts (PORT, DATA_DIR, DEMO_SEED), SIGTERM closes the server and the DB (D15).
+# API design and boundaries (current best understanding, 2026-12-11)
+- Three layers: HTTP mapping -> use case -> pure domain. Only the use case knows transactions and the caller; only the API knows status codes (D12).
+- **One error shape** for every failure; tests assert exact keys and a code per case. Distinguish 400 (malformed or wrong type) from 422 (well-formed, breaks a rule): a missing title is 400, a blank title is 422. Parse in order: JSON -> types -> branded ids -> domain rules; nothing re-validates after the use case.
+- Hono `app.request` gives socket-free tests; `onError` turns unexpected exceptions into an opaque 500; contract holes live in framework defaults (unknown routes returned plain-text 404 until `notFound` was set): test unknown route, wrong method, bad JSON.
+- **Caller identity:** bearer session tokens; the earlier identity header was deleted (R51-R52). A weaker second path defines the security level, so the work is not done until it is gone, and a test asserts the old header alone gives 401 (R52). Tokens live in the database they were minted in, so tests with their own database need their own tokens.
+- **Logging:** one JSON access line per request (requestId, method, route pattern, status, ms); never bodies or user content; generic 500 to the client. Middleware cannot read route params: the handler sets context (D14). Entry point: `src/server.ts` (PORT, DATABASE_URL, SIGTERM closes server and database; D15).
+- **Server-rendered pages (private ADR 0008, 0014):**
+  - Feedback after an action is a short **code in the redirect** mapped to fixed server text; unknown or hostile codes show nothing. Options rejected: text in the URL (reflected input), flash cookie (state), script. A closed list of return pages in a hidden field, never a client-given URL (R70).
+  - **Confirm before an irreversible action** with a separate confirmation page the server enforces (a direct POST cannot skip it); a client-side dialog cannot. Undo was not built (needs soft-delete and a time window); "Remove" is not an undo and I say so (R71, R76).
+  - One inline style block, no build step, asserted in a test (R72); datalist for time zones (no script, server still validates; R74); h2 headings tested in order (R75).
+  - A mark of visibility is plain text next to the title: testable and screen-reader friendly (R66).
+- A feature spans three layers; ship rules, endpoints, page as three small tested rounds so the failing layer is obvious (R78-R81).

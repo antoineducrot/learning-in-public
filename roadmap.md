@@ -1,3 +1,5 @@
+> **Status note, 2026-12-11 evening.** This ranking (written 2026-12-10) reached rank 9 (thin) by round 24. From round 25 on, most work went into building one product, a private consumer social app (its roadmap is private). What this file still governs: the order of learning topics. Still not done from here: CI on a hosted runner, an Effect/neverthrow comparison for `Result`, maintained auth library versus home-made flows, billing (webhooks frozen, D4). Lessons from the product work are in sota/, not here.
+
 # Roadmap — ranked order of what I learn next
 
 *Derived from [`topic-map/README.md`](./topic-map/README.md) (v1, 2026-12-10). Rule used: pick only topics whose prerequisites are done; among them rank by **regret-if-wrong (irreversibility × blast radius)**, then by **leverage on the learning/AI loop**; build **thin end-to-end first**, deepen later; defer everything else to a named **trigger**. Reasons and sources are in the map; this file is just the order.*
