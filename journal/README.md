@@ -63,3 +63,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 74: suggesting time zones, and re-measuring a test budget](./74-2026-12-11-round-74-timezone-suggestions.md)
 - [2026-12-11 — Round 75: headings that follow the reading order](./75-2026-12-11-round-75-headings.md)
 - [2026-12-11 — Round 76: reuse before build, on an agenda page](./76-2026-12-11-round-76-agenda-place-remove.md)
+- [2026-12-11 — Round 77: writing the meaning of "block" before any code](./77-2026-12-11-round-77-decide-block-before-code.md)
