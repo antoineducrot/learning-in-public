@@ -42,3 +42,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 52: deleting the weaker path](./52-2026-12-11-round-52-deleting-the-old-path.md)
 - [2026-12-11 — Round 53: capping sign-ups without a new table](./53-2026-12-11-round-53-registration-cap.md)
 - [2026-12-11 — Round 54: cleaning up without a scheduler](./54-2026-12-11-round-54-sweeping-on-login.md)
+- [2026-12-11 — Round 55: bounding a table an attacker can write to](./55-2026-12-11-round-55-bounding-a-table.md)
