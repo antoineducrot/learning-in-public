@@ -52,3 +52,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 63: two predictions about test speed, both wrong](./63-2026-12-11-round-63-two-wrong-predictions.md)
 - [2026-12-11 — Round 64: checking what is actually running](./64-2026-12-11-round-64-checking-what-runs.md)
 - [2026-12-11 — Round 65: exposing a decision that was already made](./65-2026-12-11-round-65-exposing-a-decision.md)
+- [2026-12-11 — Round 66: a bulk edit that half-applied](./66-2026-12-11-round-66-half-applied-edit.md)
