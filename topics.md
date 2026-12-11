@@ -17,11 +17,15 @@
 5. Walking skeleton deployed (thin UI, CI/CD, logs)
 6. Auth, tenant enforcement, billing (S4); hardening (S5)
 - Concurrency on duplicate events: parked until billing is re-entered (roadmap rank 12)
+- (Morning scan 2026-12-11) **Native TS 7.x compiler in the verify loop.** Why: a much faster type check shortens the agent's feedback loop; measure on my own repo before believing Microsoft's numbers.
+- (Morning scan 2026-12-11) **Run TS directly on Node (type stripping + erasableSyntaxOnly).** Why: removes a build step for scripts and maybe the server; the constraint (no enums/parameter properties) is a design rule an AI agent must follow.
+- (Morning scan 2026-12-11) **Effect/neverthrow vs my hand-written Result.** Why: closes the evidence gap noted under Challenged; the Effect page is partisan, so I need a neutral second source.
 
 ## Not yet explored (full list with triggers in topic-map/README.md)
 - Front end, product thinking, AI-agent guardrails for SaaS codebases (conventions, lint on raw SQL)
 
 ## Challenged
+- **Morning scan 2026-12-11:** Node docs say type stripping is stable and rejects enums and parameter properties; check that my code and sota/ notes do not assume a build step or use those features.
 - **Branded IDs and hand-written `Result` (round 13) — evidence gap.** Asked by Antoine "what made you choose these?". Honest answer: `Result` rests on one round-1 experiment (manifesto #3); branded IDs rest on prior knowledge plus a compile-error test, with no source read and no researched comparison (alternatives: plain strings + naming, wrapper classes, zod `.brand()`, Effect/neverthrow, exceptions with typed error classes). Next: a short session reads real arguments for and against, compares with criteria, and keeps, changes or drops them (decision record).
 - "FORCE RLS makes the owner obey" (round 5): true only for non-superuser owners (verified round 6); see sota/multi-tenancy.md
 - "Tenant isolation = add a WHERE clause" (round 4) -> two halves, references vs reads; see sota/multi-tenancy.md
