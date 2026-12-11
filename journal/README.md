@@ -79,3 +79,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 89: merging tests to buy time](./89-2026-12-11-round-89-merging-tests-to-buy-time.md)
 - [2026-12-11 — Round 90: the guarantee the next feature broke](./90-2026-12-11-round-90-the-guarantee-the-next-feature-broke.md)
 - [2026-12-11 — Round 92: the guard that was blind to one case](./92-2026-12-11-round-92-the-guard-that-was-blind-to-one-case.md)
+- [2026-12-11 — Round 94: a test database that cannot say no](./94-2026-12-11-round-94-a-test-database-that-cannot-say-no.md)
