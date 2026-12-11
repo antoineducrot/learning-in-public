@@ -28,4 +28,5 @@
 
 - [Evening synthesis 2026-12-10](./20-evening-synthesis-2026-12-10.md)
 - [Active recall 2026-12-11](./recall-2026-12-11.md)
+- [Method note 2026-12-12: price a rewrite, make safe the default](./retro-2026-12-12-rewrite-and-structure.md)
 - [Retro of 2026-12-11](./retro-2026-12-11-evening.md)
