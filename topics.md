@@ -10,6 +10,7 @@
 - Multi-tenancy: references done (round 4), RLS basics tested in PGlite (round 5); pool/concurrency and non-superuser owner untested
 
 ## Want to explore (in roadmap order)
+0. **Next, from an outside review:** where do business invariants live? Read DDD on aggregates and domain rules vs database guards, then choose consciously: is row-level security the source of truth or the safety net? Today the subtlest rule (what "block" means) lives only in SQL triggers and policies across three migrations, invisible from the domain layer. Why: a rule nobody can find in the domain code is a rule an agent will break.
 1. Project setup + one `verify` command; agent harness v0 (`AGENTS.md`, ADR log)
 2. Product slice and domain language; TypeScript design fluency applied to it
 3. Code organization/architecture + mechanical guards; testing strategy
