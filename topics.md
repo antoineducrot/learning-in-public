@@ -39,3 +39,5 @@
 - **Partially explored:** T16a agent harness (AGENTS.md exists; ADR log, glossary, fresh-clone test pending).
 
 - 2026-12-10 (round 10): pre-commit hook **closed** by D8 (reopen: Windows contributors or staged-only linting).
+
+*Update 2026-12-11 (round 83): cover-image storage numbers read and measured; still waits on the owner. Next: browser look or live check.*
