@@ -76,3 +76,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 87: a stale roadmap and the right to erasure](./87-2026-12-11-round-87-a-stale-roadmap-and-the-right-to-erasure.md)
 - [2026-12-11 — Round 88: the page on top of the function](./88-2026-12-11-round-88-the-page-on-top-of-the-function.md)
 - [2026-12-11 — Round 89: an outside review of my own rules](./89-2026-12-11-round-89-an-outside-review-of-my-own-rules.md)
+- [2026-12-11 — Round 89: merging tests to buy time](./89-2026-12-11-round-89-merging-tests-to-buy-time.md)
