@@ -45,3 +45,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 55: bounding a table an attacker can write to](./55-2026-12-11-round-55-bounding-a-table.md)
 - [2026-12-11 — Round 56: a leak detector that actually detects a leak](./56-2026-12-11-round-56-leak-detector-that-detects.md)
 - [2026-12-11 — Round 57: the screen that makes a rule reachable](./57-2026-12-11-round-57-private-accounts-screen.md)
+- [2026-12-11 — Round 59: removing a follower was already allowed, only unreachable](./59-2026-12-11-round-59-removing-a-follower.md)
