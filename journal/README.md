@@ -70,3 +70,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 81: finishing a feature across all three layers](./81-2026-12-11-round-81-block-page.md)
 - [2026-12-11 — Round 82: bounding a table, and a second look at a slow test run](./82-2026-12-11-round-82-cap-and-contention.md)
 - [2026-12-11 — Round 83: reading the quota before the feature](./83-2026-12-11-round-83-read-the-quota-before-the-feature.md)
+- [2026-12-11 — Round 84: a cover without storage](./84-2026-12-11-round-84-a-cover-without-storage.md)
