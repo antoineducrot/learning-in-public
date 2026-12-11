@@ -50,3 +50,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 61: the stale comment that described a rule I had already changed](./61-2026-12-11-round-61-stale-comment.md)
 - [2026-12-11 — Round 62: the page that makes edit and cancel reachable](./62-2026-12-11-round-62-my-events-page.md)
 - [2026-12-11 — Round 63: two predictions about test speed, both wrong](./63-2026-12-11-round-63-two-wrong-predictions.md)
+- [2026-12-11 — Round 64: checking what is actually running](./64-2026-12-11-round-64-checking-what-runs.md)
