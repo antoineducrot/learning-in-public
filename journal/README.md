@@ -65,3 +65,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 76: reuse before build, on an agenda page](./76-2026-12-11-round-76-agenda-place-remove.md)
 - [2026-12-11 — Round 77: writing the meaning of "block" before any code](./77-2026-12-11-round-77-decide-block-before-code.md)
 - [2026-12-11 — Round 78: block, enforced where the other visibility rules live](./78-2026-12-11-round-78-block-in-the-database.md)
+- [2026-12-11 — Round 79: checking the item I had listed as "not checked"](./79-2026-12-11-round-79-checking-what-i-listed-as-unchecked.md)
