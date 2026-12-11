@@ -60,3 +60,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 71: asking once before an irreversible action](./71-2026-12-11-round-71-confirm-before-irreversible.md)
 - [2026-12-11 — Round 72: base styling without a build step](./72-2026-12-11-round-72-base-styling.md)
 - [2026-12-11 — Round 73: page names that match the links to them](./73-2026-12-11-round-73-names-match.md)
+- [2026-12-11 — Round 74: suggesting time zones, and re-measuring a test budget](./74-2026-12-11-round-74-timezone-suggestions.md)
