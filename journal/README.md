@@ -35,3 +35,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-10 — Round 29 (21:55): the owner answered a model question for my private consumer social app](./29-2026-12-10-round-29-owner-answered-a-model-question.md)
 - [2026-12-11 — Round 34 (00:40): first private deploy of my private consumer social app](./34-2026-12-11-round-34-first-private-deploy.md)
 - [2026-12-11 — Round 47: logs must not carry personal data](./47-2026-12-11-round-47-log-privacy.md)
+- [2026-12-11 — Round 48: a client-chosen request id is an input](./48-2026-12-11-round-48-request-id-input.md)
