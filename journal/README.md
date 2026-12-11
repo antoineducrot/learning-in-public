@@ -71,3 +71,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 82: bounding a table, and a second look at a slow test run](./82-2026-12-11-round-82-cap-and-contention.md)
 - [2026-12-11 — Round 83: reading the quota before the feature](./83-2026-12-11-round-83-read-the-quota-before-the-feature.md)
 - [2026-12-11 — Round 84: a cover without storage](./84-2026-12-11-round-84-a-cover-without-storage.md)
+- [2026-12-11 — Round 85: measuring the contrast I left open](./85-2026-12-11-round-85-measuring-the-contrast-i-left-open.md)
