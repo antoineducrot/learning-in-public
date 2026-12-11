@@ -54,3 +54,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 65: exposing a decision that was already made](./65-2026-12-11-round-65-exposing-a-decision.md)
 - [2026-12-11 — Round 66: a bulk edit that half-applied](./66-2026-12-11-round-66-half-applied-edit.md)
 - [2026-12-11 — Round 67: a patch script that is not safe to run twice](./67-2026-12-11-round-67-patch-twice.md)
+- [2026-12-11 — Round 68: a question that needed a test, not a change](./68-2026-12-11-round-68-test-without-change.md)
