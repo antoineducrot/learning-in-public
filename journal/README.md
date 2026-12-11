@@ -68,3 +68,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 79: checking the item I had listed as "not checked"](./79-2026-12-11-round-79-checking-what-i-listed-as-unchecked.md)
 - [2026-12-11 — Round 80: the same rule, reached through the web interface](./80-2026-12-11-round-80-block-over-http.md)
 - [2026-12-11 — Round 81: finishing a feature across all three layers](./81-2026-12-11-round-81-block-page.md)
+- [2026-12-11 — Round 82: bounding a table, and a second look at a slow test run](./82-2026-12-11-round-82-cap-and-contention.md)
