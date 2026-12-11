@@ -41,3 +41,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 51: API identity from a token, in two stages](./51-2026-12-11-round-51-api-bearer-tokens.md)
 - [2026-12-11 — Round 52: deleting the weaker path](./52-2026-12-11-round-52-deleting-the-old-path.md)
 - [2026-12-11 — Round 53: capping sign-ups without a new table](./53-2026-12-11-round-53-registration-cap.md)
+- [2026-12-11 — Round 54: cleaning up without a scheduler](./54-2026-12-11-round-54-sweeping-on-login.md)
