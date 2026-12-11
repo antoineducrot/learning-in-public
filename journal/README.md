@@ -39,3 +39,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 49: measuring a time budget before changing it](./49-2026-12-11-round-49-test-budget-measured.md)
 - [2026-12-11 — Round 50: removing the scaffold identity](./50-2026-12-11-round-50-removing-the-scaffold.md)
 - [2026-12-11 — Round 51: API identity from a token, in two stages](./51-2026-12-11-round-51-api-bearer-tokens.md)
+- [2026-12-11 — Round 52: deleting the weaker path](./52-2026-12-11-round-52-deleting-the-old-path.md)
