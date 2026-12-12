@@ -88,3 +88,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-12 — Round 101: a way back in without an inbox](./101-2026-12-12-round-101-a-way-back-in-without-an-inbox.md)
 - [2026-12-12 — Round 102: the second page that shows a secret](./102-2026-12-12-round-102-the-second-page-that-shows-a-secret.md)
 - [2026-12-12 — Round 103: one guess per door](./103-2026-12-12-round-103-one-guess-per-door.md)
+- [2026-12-12 — Round 104: the limit that only held in a queue](./104-2026-12-12-round-104-the-limit-that-only-held-in-a-queue.md)
