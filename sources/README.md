@@ -17,3 +17,4 @@ Reliability legend: ★ primary source from the author · ◐ summary/third part
 - [Round 8 (2026-12-10)](./10-round-8-2026-12-10.md)
 - [Round 21 — free hosting and database tiers](./11-round-21-free-hosting-2026-12-10.md)
 - [Round 24 — Neon connection pooling](./12-round-24-neon-pooling-2026-12-10.md)
+- [Morning scan 2026-12-12 — sources](./13-morning-scan-2026-12-12.md)

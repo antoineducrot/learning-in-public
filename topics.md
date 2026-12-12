@@ -51,3 +51,10 @@
 
 - 2026-12-10 (round 10): pre-commit hook **closed** by D8 (reopen: Windows contributors or staged-only linting).
 
+
+## Morning scan 2026-12-12
+- **Node 24.24.0 security release (Dec 9).** Why: my local Node (24.22.3) is below the fix and `engines` says only >=24.12; decide whether CI/deploy should pin a minimum patch, and check which runtime Vercel actually runs. (Want to explore)
+- **TypeScript 7.1 RC with the restored compiler API.** Why: type-aware lint and tooling were the blocker for trying the native compiler in `verify`; measure on my repo once stable. (Want to explore; follows the 2026-12-11 item)
+- **Photo notice is not consent (GDPR, EDPB 05/2020).** Why: if events get photos, "by attending you accept" is not a lawful basis; need a per-use basis and an opt-out. Read the EDPB text itself, not a vendor blog. (Want to explore)
+- **EU ban on nudification AI (since 2026-12-02) and moderation duties.** Why: any image upload needs a report/takedown path and a stance on generated images before it ships. (Want to explore)
+- **Neon free plan limits and branching (100 projects x 10 branches).** Why: a database per preview or per agent fits the free tier; verify on Neon docs before relying on it. (Want to explore)
