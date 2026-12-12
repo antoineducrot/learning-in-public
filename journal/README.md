@@ -112,3 +112,6 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-12 — Round 129: the same burst for the other caps](./129-2026-12-12-round-129-same-burst-for-the-other-caps.md)
 - [2026-12-12 — Round 130: reading the lock keys](./130-2026-12-12-round-130-reading-the-lock-keys.md)
 - [2026-12-12 — Round 131: checking what is really deployed](./131-2026-12-12-round-131-checking-what-is-really-deployed.md)
+- [2026-12-12 — Round 132: what a verified claim pins down](./132-2026-12-12-round-132-what-a-verified-claim-pins-down.md)
+- [2026-12-12 — Round 133: a guarantee should not hang on a setting](./133-2026-12-12-round-133-a-guarantee-should-not-hang-on-a-setting.md)
+- [2026-12-12 — Round 134: the other door](./134-2026-12-12-round-134-the-other-door.md)
