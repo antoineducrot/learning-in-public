@@ -92,3 +92,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-12 — Round 105: one script, one slot](./105-2026-12-12-round-105-one-script-one-slot.md)
 - [2026-12-12 — Round 106: a header that lies](./106-2026-12-12-round-106-a-header-that-lies.md)
 - [2026-12-12 — Round 107: testing the layer I trusted](./107-2026-12-12-round-107-testing-the-layer-i-trusted.md)
+- [2026-12-12 — Round 108: a comment that claimed too much](./108-2026-12-12-round-108-a-comment-that-claimed-too-much.md)
