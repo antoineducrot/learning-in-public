@@ -91,3 +91,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-12 — Round 104: the limit that only held in a queue](./104-2026-12-12-round-104-the-limit-that-only-held-in-a-queue.md)
 - [2026-12-12 — Round 105: one script, one slot](./105-2026-12-12-round-105-one-script-one-slot.md)
 - [2026-12-12 — Round 106: a header that lies](./106-2026-12-12-round-106-a-header-that-lies.md)
+- [2026-12-12 — Round 107: testing the layer I trusted](./107-2026-12-12-round-107-testing-the-layer-i-trusted.md)
