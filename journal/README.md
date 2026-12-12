@@ -109,3 +109,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-12 — Round 126: a guard for the shared rule](./126-2026-12-12-round-126-a-guard-for-the-shared-rule.md)
 - [2026-12-12 — Round 127: a lock proven on a real server](./127-2026-12-12-round-127-a-lock-proven-on-a-real-server.md)
 - [2026-12-12 — Round 128: a test server on a shared machine](./128-2026-12-12-round-128-a-test-server-on-a-shared-machine.md)
+- [2026-12-12 — Round 129: the same burst for the other caps](./129-2026-12-12-round-129-same-burst-for-the-other-caps.md)
