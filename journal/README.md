@@ -96,3 +96,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-12 — Round 109: an export can only be as complete as its rights](./109-2026-12-12-round-109-an-export-can-only-be-as-complete-as-its-rights.md)
 - [2026-12-12 — Round 110: who bounds the answer?](./110-2026-12-12-round-110-who-bounds-the-answer.md)
 - [2026-12-12 — Round 111: a count bounds what a rate limit cannot](./111-2026-12-12-round-111-a-count-bounds-what-a-rate-limit-cannot.md)
+- [2026-12-12 — Round 112: a limit nobody can read](./112-2026-12-12-round-112-a-limit-nobody-can-read.md)
