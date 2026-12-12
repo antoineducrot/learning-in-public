@@ -102,3 +102,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-12 — Morning scan](./59-2026-12-12-morning-scan.md)
 - [2026-12-12 — Round 120: the failure message a maintainer needs](./120-2026-12-12-round-120-the-failure-message-a-maintainer-needs.md)
 - [2026-12-12 — Round 121: reading the migration table online](./121-2026-12-12-round-121-reading-the-migration-table-online.md)
+- [2026-12-12 — Round 122: the health check as a stranger sees it](./122-2026-12-12-round-122-the-health-check-as-a-stranger-sees-it.md)
