@@ -83,3 +83,5 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-11 — Round 95: a delete that deletes nothing](./95-2026-12-11-round-95-a-delete-that-deletes-nothing.md)
 - [2026-12-11 — Round 97: does logout really log out?](./97-2026-12-11-round-97-does-logout-really-log-out.md)
 - [2026-12-12 — Round 98: three copies of one test scaffold](./98-2026-12-12-round-98-three-copies-of-one-test-scaffold.md)
+- [2026-12-12 — Round 99: writing the rules down so a rewrite can keep them](./99-2026-12-12-round-99-writing-the-rules-down.md)
+- [2026-12-12 — Round 100: the table nobody secured](./100-2026-12-12-round-100-the-table-nobody-secured.md)
