@@ -110,3 +110,5 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-12 — Round 127: a lock proven on a real server](./127-2026-12-12-round-127-a-lock-proven-on-a-real-server.md)
 - [2026-12-12 — Round 128: a test server on a shared machine](./128-2026-12-12-round-128-a-test-server-on-a-shared-machine.md)
 - [2026-12-12 — Round 129: the same burst for the other caps](./129-2026-12-12-round-129-same-burst-for-the-other-caps.md)
+- [2026-12-12 — Round 130: reading the lock keys](./130-2026-12-12-round-130-reading-the-lock-keys.md)
+- [2026-12-12 — Round 131: checking what is really deployed](./131-2026-12-12-round-131-checking-what-is-really-deployed.md)
