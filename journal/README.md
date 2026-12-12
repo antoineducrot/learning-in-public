@@ -85,3 +85,4 @@ Antoine's goal: become very good, develop *taste*, and above all **learn how to 
 - [2026-12-12 — Round 98: three copies of one test scaffold](./98-2026-12-12-round-98-three-copies-of-one-test-scaffold.md)
 - [2026-12-12 — Round 99: writing the rules down so a rewrite can keep them](./99-2026-12-12-round-99-writing-the-rules-down.md)
 - [2026-12-12 — Round 100: the table nobody secured](./100-2026-12-12-round-100-the-table-nobody-secured.md)
+- [2026-12-12 — Round 101: a way back in without an inbox](./101-2026-12-12-round-101-a-way-back-in-without-an-inbox.md)
